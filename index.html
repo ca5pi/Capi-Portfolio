@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portafolio de Capi</title>
+<title>Capi's Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: cabecera con consola Output, proyectos como scripts (ficha + código), trayectoria, stack, contacto */
+/* Layout: header with Output console, projects as scripts (card + code), timeline, stack, contact */
 :root{--bg:#eef1f6;--panel:#fff;--fg:#141a26;--mute:#586277;--line:#cfd6e4;--accent:#1463d9;--on:#fff;--ok:#12805c;--code:#101624;--ct:#d8e1f3;--kw:#ff8aa8;--st:#9be28f;--cm:#7f8ba6;--nu:#ffc66d;
 --d:'Chakra Petch',system-ui,sans-serif;--b:'IBM Plex Sans',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--panel:#1a202c;--fg:#e8edf7;--mute:#98a3ba;--line:#2c3547;--accent:#5aa2ff;--on:#08111f;--ok:#4fd1a1;--code:#0b0f18;color-scheme:dark}}
@@ -58,606 +58,652 @@ body{margin:0}[hidden]{display:none!important}
 </head>
 <body>
 <div class="wrap">
-<nav><b>Capi</b><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a></nav>
+<nav><b>Capi</b><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
 <section class="hero"><div>
-<h1>Scripter de Roblox. <span>Código que aguanta</span> un servidor lleno.</h1>
-<p>Soy Capi y llevo 5 años programando en Luau: netcode, economías entre servidores, IA en paralelo, físicas e interfaces. Me gusta que el servidor mande y que el jugador no note la espera.</p>
-<div class="row"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+<h1>Roblox scripter. <span>Code that holds up</span> on a full server.</h1>
+<p>I'm Capi and I've been programming in Luau for 5 years: netcode, cross-server economies, parallel AI, physics and interfaces. I like the server to be in charge and the player never to notice the wait.</p>
+<div class="row"><a class="btn p" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div>
 </div>
-<div class="out"><small>Output</small><i>&gt;</i> require(Capi).perfil()<br>experiencia: <em>"5 años (desde 2021)"</em><br>lenguaje: <em>"Luau, con tipado estricto"</em><br>especialidad: <em>"sistemas de servidor"</em><br>herramientas: <em>"Studio, Rojo, Git"</em><br>encargos: <em>"disponible"</em></div>
+<div class="out"><small>Output</small><i>&gt;</i> require(Capi).profile()<br>experience: <em>"5 years (since 2021)"</em><br>language: <em>"Luau, strictly typed"</em><br>specialty: <em>"server systems"</em><br>tools: <em>"Studio, Rojo, Git"</em><br>commissions: <em>"open"</em></div>
 </section>
-<section id="proyectos"><h2>Proyectos</h2><div class="row filters"><button class="btn" data-f="todo" aria-pressed="true">Todo</button><button class="btn" data-f="combate" aria-pressed="false">Combate</button><button class="btn" data-f="sistemas" aria-pressed="false">Sistemas</button><button class="btn" data-f="ia" aria-pressed="false">IA</button><button class="btn" data-f="fisicas" aria-pressed="false">Físicas</button><button class="btn" data-f="interfaz" aria-pressed="false">Interfaz</button></div><article data-cat="combate"><header><span class="meta">Netcode de combate competitivo · 2025–2026</span><h3>Filo Rúnico</h3><p>Framework de combate PvP con servidor autoritativo, predicción en cliente y compensación de lag. El servidor rebobina las hitboxes al instante exacto que veía el atacante.</p><ul class="tags"><li>Lag compensation</li><li>buffer</li><li>UnreliableRemoteEvent</li><li>FSM</li></ul></header>
-<ol class="flow" aria-label="Arquitectura"><li>Input del cliente</li><li>Predicción local</li><li>Buffer binario</li><li>Rebobinado en servidor</li><li>Validación</li><li>Reconciliación</li></ol><div class="retos"><div><b>Con 150 ms de ping los golpes justos fallaban.</b><span>Historial circular de posiciones a 60 Hz e interpolación al timestamp del atacante.</span></div><div><b>Un exploiter podía falsear el tiempo para rebobinar a su favor.</b><span>La ventana se limita con el ping medido por el servidor y se descartan marcas del futuro.</span></div><div><b>El tráfico crecía con cada jugador.</b><span>Paquetes en buffer por UnreliableRemoteEvent y confirmación por número de secuencia.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="0-0">Historial.luau</button><button class="tab" aria-pressed="false" data-t="0-1">Validador.luau</button><button class="tab" aria-pressed="false" data-t="0-2">Prediccion.luau</button></div><pre id="c0-0" tabindex="0"><code><span class="c">--!strict</span>
-<span class="k">local</span> MUESTRAS = <span class="n">64</span>
+<section id="projects"><h2>Projects</h2><div class="row filters"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="combat" aria-pressed="false">Combat</button><button class="btn" data-f="systems" aria-pressed="false">Systems</button><button class="btn" data-f="ai" aria-pressed="false">AI</button><button class="btn" data-f="physics" aria-pressed="false">Physics</button><button class="btn" data-f="interface" aria-pressed="false">Interface</button></div><article data-cat="combat"><header><span class="meta">Competitive combat netcode · 2025–2026</span><h3>Runic Edge</h3><p>PvP combat framework with an authoritative server, client prediction and lag compensation. The server rewinds hitboxes to the exact moment the attacker saw.</p><ul class="tags"><li>Lag compensation</li><li>buffer</li><li>UnreliableRemoteEvent</li><li>FSM</li></ul></header>
+<ol class="flow" aria-label="Architecture"><li>Client input</li><li>Local prediction</li><li>Binary buffer</li><li>Server rewind</li><li>Validation</li><li>Reconciliation</li></ol><div class="retos"><div><b>At 150 ms ping, fair hits were missing.</b><span>A 60 Hz ring buffer of positions, interpolated to the attacker's timestamp.</span></div><div><b>An exploiter could fake the time to rewind in their favor.</b><span>The window is capped using server-measured ping, and future timestamps are rejected.</span></div><div><b>Traffic grew with every player.</b><span>Buffer packets over UnreliableRemoteEvent, acknowledged by sequence number.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="0-0">History.luau</button><button class="tab" aria-pressed="false" data-t="0-1">Validator.luau</button><button class="tab" aria-pressed="false" data-t="0-2">Prediction.luau</button></div><pre id="c0-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">local</span> SAMPLES = <span class="n">64</span>
 
-type Muestra = { t: number, cf: CFrame }
-type Pista = { datos: { Muestra }, cabeza: number }
+type Sample = { t: number, cf: CFrame }
+type Track = { data: { Sample }, head: number }
 
-<span class="k">local</span> Historial = {}
-<span class="k">local</span> pistas: { [Model]: Pista } = {}
+<span class="k">local</span> History = {}
+<span class="k">local</span> tracks: { [Model]: Track } = {}
 
-<span class="k">function</span> Historial.grabar(personaje: Model, t: number)
-	<span class="k">local</span> raiz = personaje.PrimaryPart
-	<span class="k">if</span> <span class="k">not</span> raiz <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
+<span class="k">function</span> History.record(character: Model, t: number)
+	<span class="k">local</span> root = character.PrimaryPart
+	<span class="k">if</span> <span class="k">not</span> root <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
 
-	<span class="k">local</span> pista = pistas[personaje]
-	<span class="k">if</span> <span class="k">not</span> pista <span class="k">then</span>
-		pista = { datos = {}, cabeza = <span class="n">0</span> }
-		pistas[personaje] = pista
+	<span class="k">local</span> track = tracks[character]
+	<span class="k">if</span> <span class="k">not</span> track <span class="k">then</span>
+		track = { data = {}, head = <span class="n">0</span> }
+		tracks[character] = track
 	<span class="k">end</span>
 
-	pista.cabeza = pista.cabeza % MUESTRAS + <span class="n">1</span>
-	pista.datos[pista.cabeza] = { t = t, cf = raiz.CFrame }
+	track.head = track.head % SAMPLES + <span class="n">1</span>
+	track.data[track.head] = { t = t, cf = root.CFrame }
 <span class="k">end</span>
 
-<span class="c">-- Recorre el anillo hacia atrás e interpola entre dos muestras</span>
-<span class="k">function</span> Historial.rebobinar(personaje: Model, t: number): CFrame?
-	<span class="k">local</span> pista = pistas[personaje]
-	<span class="k">if</span> <span class="k">not</span> pista <span class="k">then</span> <span class="k">return</span> <span class="k">nil</span> <span class="k">end</span>
+<span class="c">-- Walk the ring backwards and interpolate between two samples</span>
+<span class="k">function</span> History.rewind(character: Model, t: number): CFrame?
+	<span class="k">local</span> track = tracks[character]
+	<span class="k">if</span> <span class="k">not</span> track <span class="k">then</span> <span class="k">return</span> <span class="k">nil</span> <span class="k">end</span>
 
-	<span class="k">local</span> posterior: Muestra? = <span class="k">nil</span>
-	<span class="k">for</span> i = <span class="n">0</span>, MUESTRAS - <span class="n">1</span> <span class="k">do</span>
-		<span class="k">local</span> indice = (pista.cabeza - <span class="n">1</span> - i) % MUESTRAS + <span class="n">1</span>
-		<span class="k">local</span> muestra = pista.datos[indice]
-		<span class="k">if</span> <span class="k">not</span> muestra <span class="k">then</span> break <span class="k">end</span>
+	<span class="k">local</span> newer: Sample? = <span class="k">nil</span>
+	<span class="k">for</span> i = <span class="n">0</span>, SAMPLES - <span class="n">1</span> <span class="k">do</span>
+		<span class="k">local</span> index = (track.head - <span class="n">1</span> - i) % SAMPLES + <span class="n">1</span>
+		<span class="k">local</span> sample = track.data[index]
+		<span class="k">if</span> <span class="k">not</span> sample <span class="k">then</span> break <span class="k">end</span>
 
-		<span class="k">if</span> muestra.t &lt;= t <span class="k">then</span>
-			<span class="k">if</span> <span class="k">not</span> posterior <span class="k">then</span> <span class="k">return</span> muestra.cf <span class="k">end</span>
-			<span class="k">local</span> alfa = (t - muestra.t) / (posterior.t - muestra.t)
-			<span class="k">return</span> muestra.cf:Lerp(posterior.cf, alfa)
+		<span class="k">if</span> sample.t &lt;= t <span class="k">then</span>
+			<span class="k">if</span> <span class="k">not</span> newer <span class="k">then</span> <span class="k">return</span> sample.cf <span class="k">end</span>
+			<span class="k">local</span> alpha = (t - sample.t) / (newer.t - sample.t)
+			<span class="k">return</span> sample.cf:Lerp(newer.cf, alpha)
 		<span class="k">end</span>
-		posterior = muestra
+		newer = sample
 	<span class="k">end</span>
 	<span class="k">return</span> <span class="k">nil</span>
 <span class="k">end</span>
 
-<span class="k">function</span> Historial.olvidar(personaje: Model)
-	pistas[personaje] = <span class="k">nil</span>
+<span class="k">function</span> History.forget(character: Model)
+	tracks[character] = <span class="k">nil</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Historial</code></pre><pre id="c0-1" tabindex="0" hidden><code><span class="c">--!strict</span>
-<span class="k">local</span> Historial = require(script.Parent.Historial)
+<span class="k">return</span> History</code></pre><pre id="c0-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">local</span> History = require(script.Parent.History)
 
-<span class="k">local</span> MAX_REBOBINADO = <span class="n">0.35</span>
-<span class="k">local</span> CAJA = Vector3.new(<span class="n">4</span>, <span class="n">6</span>, <span class="n">4</span>)
+<span class="k">local</span> MAX_REWIND = <span class="n">0.35</span>
+<span class="k">local</span> HITBOX = Vector3.new(<span class="n">4</span>, <span class="n">6</span>, <span class="n">4</span>)
 
-<span class="k">local</span> Validador = {}
+<span class="k">local</span> Validator = {}
 
-<span class="k">function</span> Validador.golpe(atacante: Player, objetivo: Model,
-	marca: number, origen: Vector3, direccion: Vector3): boolean
+<span class="k">function</span> Validator.hit(attacker: Player, target: Model,
+	stamp: number, origin: Vector3, direction: Vector3): boolean
 
-	<span class="k">local</span> ahora = workspace:GetServerTimeNow()
-	<span class="k">local</span> tope = math.min(atacante:GetNetworkPing() * <span class="n">2</span> + <span class="n">0.1</span>,
-		MAX_REBOBINADO)
-	<span class="k">if</span> marca ~= marca <span class="k">or</span> marca &gt; ahora <span class="k">or</span> ahora - marca &gt; tope <span class="k">then</span>
+	<span class="k">local</span> now = workspace:GetServerTimeNow()
+	<span class="k">local</span> limit = math.min(attacker:GetNetworkPing() * <span class="n">2</span> + <span class="n">0.1</span>,
+		MAX_REWIND)
+	<span class="k">if</span> stamp ~= stamp <span class="k">or</span> stamp &gt; now <span class="k">or</span> now - stamp &gt; limit <span class="k">then</span>
 		<span class="k">return</span> <span class="k">false</span>
 	<span class="k">end</span>
 
-	<span class="k">local</span> yo = atacante.Character
-	<span class="k">if</span> <span class="k">not</span> yo <span class="k">or</span> <span class="k">not</span> yo.PrimaryPart <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
-	<span class="k">local</span> pasado = Historial.rebobinar(yo, marca)
-	<span class="k">local</span> cfObjetivo = Historial.rebobinar(objetivo, marca)
-	<span class="k">if</span> <span class="k">not</span> pasado <span class="k">or</span> <span class="k">not</span> cfObjetivo <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
-	<span class="k">if</span> (pasado.Position - origen).Magnitude &gt; <span class="n">5</span> <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+	<span class="k">local</span> me = attacker.Character
+	<span class="k">if</span> <span class="k">not</span> me <span class="k">or</span> <span class="k">not</span> me.PrimaryPart <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+	<span class="k">local</span> past = History.rewind(me, stamp)
+	<span class="k">local</span> targetCf = History.rewind(target, stamp)
+	<span class="k">if</span> <span class="k">not</span> past <span class="k">or</span> <span class="k">not</span> targetCf <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+	<span class="k">if</span> (past.Position - origin).Magnitude &gt; <span class="n">5</span> <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
 
-	<span class="c">-- Rayo contra caja orientada (método de slabs) en espacio local</span>
-	<span class="k">local</span> o = cfObjetivo:PointToObjectSpace(origen)
-	<span class="k">local</span> d = cfObjetivo:VectorToObjectSpace(direccion.Unit)
-	<span class="k">local</span> entrada, salida = <span class="n">0</span>, <span class="n">9</span>
+	<span class="c">-- Ray vs oriented box (slab method) in local space</span>
+	<span class="k">local</span> o = targetCf:PointToObjectSpace(origin)
+	<span class="k">local</span> d = targetCf:VectorToObjectSpace(direction.Unit)
+	<span class="k">local</span> entry, exit = <span class="n">0</span>, <span class="n">9</span>
 
-	<span class="k">for</span> _, eje <span class="k">in</span> { <span class="s">"X"</span>, <span class="s">"Y"</span>, <span class="s">"Z"</span> } <span class="k">do</span>
-		<span class="k">local</span> p, v = (o :: any)[eje], (d :: any)[eje]
-		<span class="k">local</span> mitad = (CAJA :: any)[eje] / <span class="n">2</span>
+	<span class="k">for</span> _, axis <span class="k">in</span> { <span class="s">"X"</span>, <span class="s">"Y"</span>, <span class="s">"Z"</span> } <span class="k">do</span>
+		<span class="k">local</span> p, v = (o :: any)[axis], (d :: any)[axis]
+		<span class="k">local</span> half = (HITBOX :: any)[axis] / <span class="n">2</span>
 		<span class="k">if</span> math.abs(v) &lt; 1e-<span class="n">6</span> <span class="k">then</span>
-			<span class="k">if</span> math.abs(p) &gt; mitad <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+			<span class="k">if</span> math.abs(p) &gt; half <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
 		<span class="k">else</span>
-			<span class="k">local</span> a, b = (-mitad - p) / v, (mitad - p) / v
-			entrada = math.max(entrada, math.min(a, b))
-			salida = math.min(salida, math.max(a, b))
-			<span class="k">if</span> entrada &gt; salida <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+			<span class="k">local</span> a, b = (-half - p) / v, (half - p) / v
+			entry = math.max(entry, math.min(a, b))
+			exit = math.min(exit, math.max(a, b))
+			<span class="k">if</span> entry &gt; exit <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
 		<span class="k">end</span>
 	<span class="k">end</span>
 	<span class="k">return</span> <span class="k">true</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Validador</code></pre><pre id="c0-2" tabindex="0" hidden><code><span class="c">--!strict</span>
-export type Entrada = { seq: number, accion: number, dt: number }
-export type Estado = { combo: number, aguante: number, bloqueo: number }
+<span class="k">return</span> Validator</code></pre><pre id="c0-2" tabindex="0" hidden><code><span class="c">--!strict</span>
+export type Input = { seq: number, action: number, dt: number }
+export type State = { combo: number, stamina: number, cooldown: number }
 
-<span class="k">local</span> Prediccion = {}
-<span class="k">local</span> pendientes: { Entrada } = {}
+<span class="k">local</span> Prediction = {}
+<span class="k">local</span> pending: { Input } = {}
 
-<span class="k">local</span> <span class="k">function</span> simular(e: Estado, i: Entrada): Estado
+<span class="k">local</span> <span class="k">function</span> simulate(e: State, i: Input): State
 	<span class="k">local</span> s = table.clone(e)
-	s.bloqueo = math.max(<span class="n">0</span>, s.bloqueo - i.dt)
-	s.aguante = math.min(<span class="n">100</span>, s.aguante + <span class="n">18</span> * i.dt)
+	s.cooldown = math.max(<span class="n">0</span>, s.cooldown - i.dt)
+	s.stamina = math.min(<span class="n">100</span>, s.stamina + <span class="n">18</span> * i.dt)
 
-	<span class="k">if</span> i.accion == <span class="n">1</span> <span class="k">and</span> s.bloqueo == <span class="n">0</span> <span class="k">and</span> s.aguante &gt;= <span class="n">12</span> <span class="k">then</span>
+	<span class="k">if</span> i.action == <span class="n">1</span> <span class="k">and</span> s.cooldown == <span class="n">0</span> <span class="k">and</span> s.stamina &gt;= <span class="n">12</span> <span class="k">then</span>
 		s.combo = s.combo % <span class="n">4</span> + <span class="n">1</span>
-		s.aguante -= <span class="n">12</span>
-		s.bloqueo = <span class="k">if</span> s.combo == <span class="n">4</span> <span class="k">then</span> <span class="n">0.8</span> <span class="k">else</span> <span class="n">0.3</span>
+		s.stamina -= <span class="n">12</span>
+		s.cooldown = <span class="k">if</span> s.combo == <span class="n">4</span> <span class="k">then</span> <span class="n">0.8</span> <span class="k">else</span> <span class="n">0.3</span>
 	<span class="k">end</span>
 	<span class="k">return</span> s
 <span class="k">end</span>
 
-<span class="k">function</span> Prediccion.aplicar(estado: Estado, entrada: Entrada): Estado
-	table.insert(pendientes, entrada)
-	<span class="k">return</span> simular(estado, entrada)
+<span class="k">function</span> Prediction.apply(state: State, entry: Input): State
+	table.insert(pending, entry)
+	<span class="k">return</span> simulate(state, entry)
 <span class="k">end</span>
 
-<span class="c">-- El servidor confirma hasta "ultima": se reaplica lo que falta</span>
-<span class="k">function</span> Prediccion.reconciliar(oficial: Estado, ultima: number): Estado
-	<span class="k">while</span> pendientes[<span class="n">1</span>] <span class="k">and</span> pendientes[<span class="n">1</span>].seq &lt;= ultima <span class="k">do</span>
-		table.remove(pendientes, <span class="n">1</span>)
+<span class="c">-- The server confirms up to "last": replay the rest</span>
+<span class="k">function</span> Prediction.reconcile(official: State, last: number): State
+	<span class="k">while</span> pending[<span class="n">1</span>] <span class="k">and</span> pending[<span class="n">1</span>].seq &lt;= last <span class="k">do</span>
+		table.remove(pending, <span class="n">1</span>)
 	<span class="k">end</span>
 
-	<span class="k">local</span> estado = oficial
-	<span class="k">for</span> _, entrada <span class="k">in</span> pendientes <span class="k">do</span>
-		estado = simular(estado, entrada)
+	<span class="k">local</span> state = official
+	<span class="k">for</span> _, entry <span class="k">in</span> pending <span class="k">do</span>
+		state = simulate(state, entry)
 	<span class="k">end</span>
-	<span class="k">return</span> estado
+	<span class="k">return</span> state
 <span class="k">end</span>
 
-<span class="k">return</span> Prediccion</code></pre></div></article><article data-cat="sistemas"><header><span class="meta">Economía entre servidores · 2024–2026</span><h3>Mercado Estelar</h3><p>Backend de inventario y comercio para un simulador con varios servidores. Cada perfil tiene un único dueño a la vez y los intercambios se completan una sola vez, aunque el servidor se caiga a mitad.</p><ul class="tags"><li>DataStoreService</li><li>MemoryStoreService</li><li>MessagingService</li><li>Idempotencia</li></ul></header>
-<ol class="flow" aria-label="Arquitectura"><li>Bloqueo de sesión</li><li>Perfil en memoria</li><li>Diario de operaciones</li><li>UpdateAsync idempotente</li><li>MessagingService</li></ol><div class="retos"><div><b>Entrar rápido en otro servidor duplicaba objetos.</b><span>Bloqueo de sesión con caducidad y latido periódico.</span></div><div><b>Un crash dejaba el intercambio a medias.</b><span>La operación se anota antes de aplicarse y cualquier servidor puede terminarla.</span></div><div><b>Los reintentos cobraban dos veces.</b><span>Cada operación lleva un identificador que el perfil recuerda.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="1-0">Sesion.luau</button><button class="tab" aria-pressed="false" data-t="1-1">Intercambio.luau</button></div><pre id="c1-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">return</span> Prediction</code></pre></div></article><article data-cat="systems"><header><span class="meta">Cross-server economy · 2024–2026</span><h3>Star Market</h3><p>Inventory and trading backend for a multi-server simulator. Each profile has a single owner at a time, and trades complete exactly once, even if the server crashes halfway.</p><ul class="tags"><li>DataStoreService</li><li>MemoryStoreService</li><li>MessagingService</li><li>Idempotency</li></ul></header>
+<ol class="flow" aria-label="Architecture"><li>Session lock</li><li>In-memory profile</li><li>Operation journal</li><li>Idempotent UpdateAsync</li><li>MessagingService</li></ol><div class="retos"><div><b>Quickly joining another server duplicated items.</b><span>Session locking with expiry and a periodic heartbeat.</span></div><div><b>A crash left trades half done.</b><span>The operation is logged before it is applied, and any server can finish it.</span></div><div><b>Retries charged twice.</b><span>Each operation has an ID that the profile remembers.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="1-0">Session.luau</button><button class="tab" aria-pressed="false" data-t="1-1">Trade.luau</button></div><pre id="c1-0" tabindex="0"><code><span class="c">--!strict</span>
 <span class="k">local</span> DataStoreService = game:GetService(<span class="s">"DataStoreService"</span>)
-<span class="k">local</span> perfiles = DataStoreService:GetDataStore(<span class="s">"Perfiles_v3"</span>)
+<span class="k">local</span> profiles = DataStoreService:GetDataStore(<span class="s">"Profiles_v3"</span>)
 
-<span class="k">local</span> CADUCIDAD = <span class="n">180</span>
-<span class="k">local</span> Sesion = {}
+<span class="k">local</span> EXPIRY = <span class="n">180</span>
+<span class="k">local</span> Session = {}
 
-<span class="k">local</span> <span class="k">function</span> vacio()
-	<span class="k">return</span> { monedas = <span class="n">0</span>, objetos = {}, aplicadas = {}, sesion = <span class="k">nil</span> }
+<span class="k">local</span> <span class="k">function</span> blank()
+	<span class="k">return</span> { coins = <span class="n">0</span>, items = {}, applied = {}, session = <span class="k">nil</span> }
 <span class="k">end</span>
 
-<span class="k">function</span> Sesion.abrir(userId: number): any?
-	<span class="k">local</span> clave = <span class="s">"p_"</span> .. userId
+<span class="k">function</span> Session.open(userId: number): any?
+	<span class="k">local</span> key = <span class="s">"p_"</span> .. userId
 
-	<span class="k">for</span> intento = <span class="n">1</span>, <span class="n">5</span> <span class="k">do</span>
-		<span class="k">local</span> ok, perfil = pcall(<span class="k">function</span>()
-			<span class="k">return</span> perfiles:UpdateAsync(clave, <span class="k">function</span>(actual)
-				<span class="k">local</span> datos = actual <span class="k">or</span> vacio()
-				<span class="k">local</span> dueno = datos.sesion
-				<span class="k">if</span> dueno <span class="k">and</span> dueno.job ~= game.JobId
-					<span class="k">and</span> os.time() - dueno.latido &lt; CADUCIDAD <span class="k">then</span>
-					<span class="k">return</span> <span class="k">nil</span> <span class="c">-- otro servidor lo tiene: no escribir</span>
+	<span class="k">for</span> attempt = <span class="n">1</span>, <span class="n">5</span> <span class="k">do</span>
+		<span class="k">local</span> ok, profile = pcall(<span class="k">function</span>()
+			<span class="k">return</span> profiles:UpdateAsync(key, <span class="k">function</span>(current)
+				<span class="k">local</span> data = current <span class="k">or</span> blank()
+				<span class="k">local</span> owner = data.session
+				<span class="k">if</span> owner <span class="k">and</span> owner.job ~= game.JobId
+					<span class="k">and</span> os.time() - owner.heartbeat &lt; EXPIRY <span class="k">then</span>
+					<span class="k">return</span> <span class="k">nil</span> <span class="c">-- another server owns it: don't write</span>
 				<span class="k">end</span>
-				datos.sesion = { job = game.JobId, latido = os.time() }
-				<span class="k">return</span> datos
+				data.session = { job = game.JobId, heartbeat = os.time() }
+				<span class="k">return</span> data
 			<span class="k">end</span>)
 		<span class="k">end</span>)
 
-		<span class="k">if</span> ok <span class="k">and</span> perfil <span class="k">then</span> <span class="k">return</span> perfil <span class="k">end</span>
-		task.wait(<span class="n">2</span> ^ intento + math.random())
+		<span class="k">if</span> ok <span class="k">and</span> profile <span class="k">then</span> <span class="k">return</span> profile <span class="k">end</span>
+		task.wait(<span class="n">2</span> ^ attempt + math.random())
 	<span class="k">end</span>
 	<span class="k">return</span> <span class="k">nil</span>
 <span class="k">end</span>
 
-<span class="k">function</span> Sesion.guardar(userId: number, perfil: any, soltar: boolean): boolean
-	<span class="k">local</span> ok, resultado = pcall(<span class="k">function</span>()
-		<span class="k">return</span> perfiles:UpdateAsync(<span class="s">"p_"</span> .. userId, <span class="k">function</span>(actual)
-			<span class="k">if</span> actual <span class="k">and</span> actual.sesion
-				<span class="k">and</span> actual.sesion.job ~= game.JobId <span class="k">then</span>
-				<span class="k">return</span> <span class="k">nil</span> <span class="c">-- perdimos el bloqueo</span>
+<span class="k">function</span> Session.save(userId: number, profile: any, release: boolean): boolean
+	<span class="k">local</span> ok, result = pcall(<span class="k">function</span>()
+		<span class="k">return</span> profiles:UpdateAsync(<span class="s">"p_"</span> .. userId, <span class="k">function</span>(current)
+			<span class="k">if</span> current <span class="k">and</span> current.session
+				<span class="k">and</span> current.session.job ~= game.JobId <span class="k">then</span>
+				<span class="k">return</span> <span class="k">nil</span> <span class="c">-- we lost the lock</span>
 			<span class="k">end</span>
-			perfil.sesion = <span class="k">if</span> soltar <span class="k">then</span> <span class="k">nil</span>
-				<span class="k">else</span> { job = game.JobId, latido = os.time() }
-			<span class="k">return</span> perfil
+			profile.session = <span class="k">if</span> release <span class="k">then</span> <span class="k">nil</span>
+				<span class="k">else</span> { job = game.JobId, heartbeat = os.time() }
+			<span class="k">return</span> profile
 		<span class="k">end</span>)
 	<span class="k">end</span>)
-	<span class="k">return</span> ok <span class="k">and</span> resultado ~= <span class="k">nil</span>
+	<span class="k">return</span> ok <span class="k">and</span> result ~= <span class="k">nil</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Sesion</code></pre><pre id="c1-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> Session</code></pre><pre id="c1-1" tabindex="0" hidden><code><span class="c">--!strict</span>
 <span class="k">local</span> HttpService = game:GetService(<span class="s">"HttpService"</span>)
 <span class="k">local</span> MemoryStoreService = game:GetService(<span class="s">"MemoryStoreService"</span>)
-<span class="k">local</span> diario = MemoryStoreService:GetHashMap(<span class="s">"Intercambios"</span>)
+<span class="k">local</span> journal = MemoryStoreService:GetHashMap(<span class="s">"Trades"</span>)
 
-<span class="k">local</span> Intercambio = {}
+<span class="k">local</span> Trade = {}
 
-<span class="k">local</span> <span class="k">function</span> aplicar(perfil: any, op: any, lado: string): boolean
-	<span class="k">if</span> perfil.aplicadas[op.id] <span class="k">then</span> <span class="k">return</span> <span class="k">true</span> <span class="k">end</span>
+<span class="k">local</span> <span class="k">function</span> apply(profile: any, op: any, side: string): boolean
+	<span class="k">if</span> profile.applied[op.id] <span class="k">then</span> <span class="k">return</span> <span class="k">true</span> <span class="k">end</span>
 
-	<span class="k">local</span> doy = op[lado].da
-	<span class="k">local</span> recibo = op[lado].recibe
-	<span class="k">for</span> _, uid <span class="k">in</span> doy <span class="k">do</span>
-		<span class="k">if</span> <span class="k">not</span> perfil.objetos[uid] <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+	<span class="k">local</span> giving = op[side].give
+	<span class="k">local</span> receiving = op[side].receive
+	<span class="k">for</span> _, uid <span class="k">in</span> giving <span class="k">do</span>
+		<span class="k">if</span> <span class="k">not</span> profile.items[uid] <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
 	<span class="k">end</span>
 
-	<span class="k">for</span> _, uid <span class="k">in</span> doy <span class="k">do</span>
-		perfil.objetos[uid] = <span class="k">nil</span>
+	<span class="k">for</span> _, uid <span class="k">in</span> giving <span class="k">do</span>
+		profile.items[uid] = <span class="k">nil</span>
 	<span class="k">end</span>
-	<span class="k">for</span> uid, objeto <span class="k">in</span> recibo <span class="k">do</span>
-		perfil.objetos[uid] = objeto
+	<span class="k">for</span> uid, item <span class="k">in</span> receiving <span class="k">do</span>
+		profile.items[uid] = item
 	<span class="k">end</span>
-	perfil.aplicadas[op.id] = os.time()
+	profile.applied[op.id] = os.time()
 	<span class="k">return</span> <span class="k">true</span>
 <span class="k">end</span>
 
-<span class="k">function</span> Intercambio.ejecutar(a: any, b: any, oferta: any): boolean
+<span class="k">function</span> Trade.execute(a: any, b: any, offer: any): boolean
 	<span class="k">local</span> op = { id = HttpService:GenerateGUID(<span class="k">false</span>),
-		a = oferta.a, b = oferta.b }
+		a = offer.a, b = offer.b }
 
-	<span class="c">-- 1. anotar la intención antes de tocar nada</span>
-	<span class="k">local</span> ok = pcall(diario.SetAsync, diario, op.id, op, <span class="n">86400</span>)
+	<span class="c">-- 1. log the intent before touching anything</span>
+	<span class="k">local</span> ok = pcall(journal.SetAsync, journal, op.id, op, <span class="n">86400</span>)
 	<span class="k">if</span> <span class="k">not</span> ok <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
 
-	<span class="c">-- 2. validar sobre copias, para que sea todo o nada</span>
-	<span class="k">local</span> copiaA = table.clone(a)
-	<span class="k">local</span> copiaB = table.clone(b)
-	copiaA.objetos = table.clone(a.objetos)
-	copiaB.objetos = table.clone(b.objetos)
-	copiaA.aplicadas = table.clone(a.aplicadas)
-	copiaB.aplicadas = table.clone(b.aplicadas)
-	<span class="k">if</span> <span class="k">not</span> (aplicar(copiaA, op, <span class="s">"a"</span>) <span class="k">and</span> aplicar(copiaB, op, <span class="s">"b"</span>)) <span class="k">then</span>
-		pcall(diario.RemoveAsync, diario, op.id)
+	<span class="c">-- 2. validate on copies, so it is all or nothing</span>
+	<span class="k">local</span> copyA = table.clone(a)
+	<span class="k">local</span> copyB = table.clone(b)
+	copyA.items = table.clone(a.items)
+	copyB.items = table.clone(b.items)
+	copyA.applied = table.clone(a.applied)
+	copyB.applied = table.clone(b.applied)
+	<span class="k">if</span> <span class="k">not</span> (apply(copyA, op, <span class="s">"a"</span>) <span class="k">and</span> apply(copyB, op, <span class="s">"b"</span>)) <span class="k">then</span>
+		pcall(journal.RemoveAsync, journal, op.id)
 		<span class="k">return</span> <span class="k">false</span>
 	<span class="k">end</span>
 
-	a.objetos, b.objetos = copiaA.objetos, copiaB.objetos
-	a.aplicadas, b.aplicadas = copiaA.aplicadas, copiaB.aplicadas
+	a.items, b.items = copyA.items, copyB.items
+	a.applied, b.applied = copyA.applied, copyB.applied
 	<span class="k">return</span> <span class="k">true</span>
 <span class="k">end</span>
 
-Intercambio.aplicar = aplicar
-<span class="k">return</span> Intercambio</code></pre></div></article><article data-cat="ia"><header><span class="meta">IA masiva en paralelo · 2025</span><h3>Enjambre</h3><p>Hordas de cientos de enemigos sin usar un Pathfinding por cada uno. Un campo de flujo compartido guía a todos y el cálculo se reparte entre Actors con Parallel Luau.</p><ul class="tags"><li>Parallel Luau</li><li>Actor</li><li>SharedTable</li><li>Flow field</li></ul></header>
-<ol class="flow" aria-label="Arquitectura"><li>Rejilla de costes</li><li>Dijkstra desde objetivos</li><li>SharedTable</li><li>Actors en paralelo</li><li>Escritura sincronizada</li></ol><div class="retos"><div><b>Cientos de rutas individuales hundían el servidor.</b><span>Un solo campo de flujo por objetivo que todos consultan.</span></div><div><b>Los enemigos se amontonaban en los pasillos.</b><span>Separación por vecinos usando un hash espacial.</span></div><div><b>Los scripts en paralelo no pueden mover piezas.</b><span>Se calcula en paralelo y se aplica tras task.synchronize().</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="2-0">CampoFlujo.luau</button><button class="tab" aria-pressed="false" data-t="2-1">Cerebro.server.luau</button></div><pre id="c2-0" tabindex="0"><code><span class="c">--!strict</span>
-<span class="k">local</span> VECINOS = {
+Trade.apply = apply
+<span class="k">return</span> Trade</code></pre></div></article><article data-cat="ai"><header><span class="meta">Massive parallel AI · 2025</span><h3>Swarm</h3><p>Hordes of hundreds of enemies without a Pathfinding call for each one. A shared flow field guides them all, and the work is split across Actors with Parallel Luau.</p><ul class="tags"><li>Parallel Luau</li><li>Actor</li><li>SharedTable</li><li>Flow field</li></ul></header>
+<ol class="flow" aria-label="Architecture"><li>Cost grid</li><li>Dijkstra from targets</li><li>SharedTable</li><li>Parallel Actors</li><li>Synchronized writes</li></ol><div class="retos"><div><b>Hundreds of individual paths crushed the server.</b><span>One flow field per target that everyone reads.</span></div><div><b>Enemies piled up in corridors.</b><span>Neighbor separation using a spatial hash.</span></div><div><b>Parallel scripts can't move parts.</b><span>Compute in parallel, apply after task.synchronize().</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="2-0">FlowField.luau</button><button class="tab" aria-pressed="false" data-t="2-1">Brain.server.luau</button></div><pre id="c2-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">local</span> NEIGHBORS = {
 	Vector2.new(<span class="n">1</span>, <span class="n">0</span>), Vector2.new(-<span class="n">1</span>, <span class="n">0</span>),
 	Vector2.new(<span class="n">0</span>, <span class="n">1</span>), Vector2.new(<span class="n">0</span>, -<span class="n">1</span>),
 }
 
-<span class="k">local</span> CampoFlujo = {}
+<span class="k">local</span> FlowField = {}
 
-<span class="c">-- Montículo binario mínimo de pares {coste, celda}</span>
-<span class="k">local</span> <span class="k">function</span> meter(h: { any }, nodo: any)
-	table.insert(h, nodo)
+<span class="c">-- Binary min-heap of {cost, cell} pairs</span>
+<span class="k">local</span> <span class="k">function</span> push(h: { any }, node: any)
+	table.insert(h, node)
 	<span class="k">local</span> i = #h
-	<span class="k">while</span> i &gt; <span class="n">1</span> <span class="k">and</span> h[i // <span class="n">2</span>][<span class="n">1</span>] &gt; nodo[<span class="n">1</span>] <span class="k">do</span>
+	<span class="k">while</span> i &gt; <span class="n">1</span> <span class="k">and</span> h[i // <span class="n">2</span>][<span class="n">1</span>] &gt; node[<span class="n">1</span>] <span class="k">do</span>
 		h[i] = h[i // <span class="n">2</span>]
 		i //= <span class="n">2</span>
 	<span class="k">end</span>
-	h[i] = nodo
+	h[i] = node
 <span class="k">end</span>
 
-<span class="k">local</span> <span class="k">function</span> sacar(h: { any }): any
-	<span class="k">local</span> raiz, ultimo = h[<span class="n">1</span>], table.remove(h)
+<span class="k">local</span> <span class="k">function</span> pop(h: { any }): any
+	<span class="k">local</span> root, tail = h[<span class="n">1</span>], table.remove(h)
 	<span class="k">local</span> n, i = #h, <span class="n">1</span>
-	<span class="k">if</span> n == <span class="n">0</span> <span class="k">then</span> <span class="k">return</span> raiz <span class="k">end</span>
+	<span class="k">if</span> n == <span class="n">0</span> <span class="k">then</span> <span class="k">return</span> root <span class="k">end</span>
 
 	<span class="k">while</span> i * <span class="n">2</span> &lt;= n <span class="k">do</span>
-		<span class="k">local</span> hijo = i * <span class="n">2</span>
-		<span class="k">if</span> hijo &lt; n <span class="k">and</span> h[hijo + <span class="n">1</span>][<span class="n">1</span>] &lt; h[hijo][<span class="n">1</span>] <span class="k">then</span> hijo += <span class="n">1</span> <span class="k">end</span>
-		<span class="k">if</span> ultimo[<span class="n">1</span>] &lt;= h[hijo][<span class="n">1</span>] <span class="k">then</span> break <span class="k">end</span>
-		h[i] = h[hijo]
-		i = hijo
+		<span class="k">local</span> child = i * <span class="n">2</span>
+		<span class="k">if</span> child &lt; n <span class="k">and</span> h[child + <span class="n">1</span>][<span class="n">1</span>] &lt; h[child][<span class="n">1</span>] <span class="k">then</span> child += <span class="n">1</span> <span class="k">end</span>
+		<span class="k">if</span> tail[<span class="n">1</span>] &lt;= h[child][<span class="n">1</span>] <span class="k">then</span> break <span class="k">end</span>
+		h[i] = h[child]
+		i = child
 	<span class="k">end</span>
-	h[i] = ultimo
-	<span class="k">return</span> raiz
+	h[i] = tail
+	<span class="k">return</span> root
 <span class="k">end</span>
 
-<span class="k">function</span> CampoFlujo.generar(costes: { [Vector2]: number }, meta: Vector2)
-	<span class="k">local</span> distancia = { [meta] = <span class="n">0</span> }
-	<span class="k">local</span> direccion: { [string]: Vector2 } = {}
-	<span class="k">local</span> abiertos = { { <span class="n">0</span>, meta } }
+<span class="k">function</span> FlowField.generate(costs: { [Vector2]: number }, goal: Vector2)
+	<span class="k">local</span> distance = { [goal] = <span class="n">0</span> }
+	<span class="k">local</span> direction: { [string]: Vector2 } = {}
+	<span class="k">local</span> frontier = { { <span class="n">0</span>, goal } }
 
-	<span class="k">while</span> #abiertos &gt; <span class="n">0</span> <span class="k">do</span>
-		<span class="k">local</span> d, celda = table.unpack(sacar(abiertos))
-		<span class="k">if</span> d &gt; distancia[celda] <span class="k">then</span> <span class="k">continue</span> <span class="k">end</span>
+	<span class="k">while</span> #frontier &gt; <span class="n">0</span> <span class="k">do</span>
+		<span class="k">local</span> d, cell = table.unpack(pop(frontier))
+		<span class="k">if</span> d &gt; distance[cell] <span class="k">then</span> <span class="k">continue</span> <span class="k">end</span>
 
-		<span class="k">for</span> _, paso <span class="k">in</span> VECINOS <span class="k">do</span>
-			<span class="k">local</span> otra = celda + paso
-			<span class="k">local</span> coste = costes[otra]
-			<span class="k">if</span> <span class="k">not</span> coste <span class="k">then</span> <span class="k">continue</span> <span class="k">end</span>
+		<span class="k">for</span> _, step <span class="k">in</span> NEIGHBORS <span class="k">do</span>
+			<span class="k">local</span> nextCell = cell + step
+			<span class="k">local</span> cost = costs[nextCell]
+			<span class="k">if</span> <span class="k">not</span> cost <span class="k">then</span> <span class="k">continue</span> <span class="k">end</span>
 
-			<span class="k">local</span> nueva = d + coste
-			<span class="k">if</span> nueva &lt; (distancia[otra] <span class="k">or</span> math.huge) <span class="k">then</span>
-				distancia[otra] = nueva
-				direccion[`{otra.X}:{otra.Y}`] = -paso
-				meter(abiertos, { nueva, otra })
+			<span class="k">local</span> total = d + cost
+			<span class="k">if</span> total &lt; (distance[nextCell] <span class="k">or</span> math.huge) <span class="k">then</span>
+				distance[nextCell] = total
+				direction[`{nextCell.X}:{nextCell.Y}`] = -step
+				push(frontier, { total, nextCell })
 			<span class="k">end</span>
 		<span class="k">end</span>
 	<span class="k">end</span>
-	<span class="k">return</span> direccion
+	<span class="k">return</span> direction
 <span class="k">end</span>
 
-<span class="k">return</span> CampoFlujo</code></pre><pre id="c2-1" tabindex="0" hidden><code><span class="c">--!strict</span>
-<span class="c">-- Vive dentro de un Actor: cada Actor gestiona su grupo</span>
+<span class="k">return</span> FlowField</code></pre><pre id="c2-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="c">-- Lives inside an Actor: each Actor handles its own group</span>
 <span class="k">local</span> RunService = game:GetService(<span class="s">"RunService"</span>)
 <span class="k">local</span> SharedTableRegistry = game:GetService(<span class="s">"SharedTableRegistry"</span>)
 
 <span class="k">local</span> actor = script:GetActor()
 <span class="k">if</span> <span class="k">not</span> actor <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
 
-<span class="k">local</span> campo = SharedTableRegistry:GetSharedTable(<span class="s">"CampoFlujo"</span>)
-<span class="k">local</span> grupo: { BasePart } = {}
-<span class="k">local</span> CELDA, VELOCIDAD = <span class="n">4</span>, <span class="n">14</span>
+<span class="k">local</span> field = SharedTableRegistry:GetSharedTable(<span class="s">"FlowField"</span>)
+<span class="k">local</span> group: { BasePart } = {}
+<span class="k">local</span> CELL, SPEED = <span class="n">4</span>, <span class="n">14</span>
 
-actor:BindToMessage(<span class="s">"asignar"</span>, <span class="k">function</span>(piezas)
-	grupo = piezas
+actor:BindToMessage(<span class="s">"assign"</span>, <span class="k">function</span>(parts)
+	group = parts
 <span class="k">end</span>)
 
 RunService.Heartbeat:ConnectParallel(<span class="k">function</span>(dt)
-	<span class="k">local</span> destinos = table.create(#grupo)
+	<span class="k">local</span> targets = table.create(#group)
 
-	<span class="k">for</span> i, pieza <span class="k">in</span> grupo <span class="k">do</span>
-		<span class="k">local</span> p = pieza.Position
-		<span class="k">local</span> clave = `{math.floor(p.X / CELDA)}:{math.floor(p.Z / CELDA)}`
-		<span class="k">local</span> dir = campo[clave]
+	<span class="k">for</span> i, part <span class="k">in</span> group <span class="k">do</span>
+		<span class="k">local</span> p = part.Position
+		<span class="k">local</span> key = `{math.floor(p.X / CELL)}:{math.floor(p.Z / CELL)}`
+		<span class="k">local</span> dir = field[key]
 		<span class="k">if</span> dir <span class="k">then</span>
-			<span class="k">local</span> avance = Vector3.new(dir.X, <span class="n">0</span>, dir.Y) * VELOCIDAD * dt
-			destinos[i] = CFrame.lookAlong(p + avance, avance.Unit)
+			<span class="k">local</span> move = Vector3.new(dir.X, <span class="n">0</span>, dir.Y) * SPEED * dt
+			targets[i] = CFrame.lookAlong(p + move, move.Unit)
 		<span class="k">end</span>
 	<span class="k">end</span>
 
 	task.synchronize()
-	<span class="k">for</span> i, pieza <span class="k">in</span> grupo <span class="k">do</span>
-		<span class="k">if</span> destinos[i] <span class="k">then</span> pieza.CFrame = destinos[i] <span class="k">end</span>
+	<span class="k">for</span> i, part <span class="k">in</span> group <span class="k">do</span>
+		<span class="k">if</span> targets[i] <span class="k">then</span> part.CFrame = targets[i] <span class="k">end</span>
 	<span class="k">end</span>
-<span class="k">end</span>)</code></pre></div></article><article data-cat="fisicas"><header><span class="meta">Simulación de vehículos · 2023–2025</span><h3>Derrape Neón</h3><p>Física de conducción propia: neumáticos con curva tipo Pacejka, transferencia de peso, motor con curva de par y caja de cambios.</p><ul class="tags"><li>Pacejka</li><li>Integración por subpasos</li><li>VectorForce</li><li>buffer</li></ul></header>
-<ol class="flow" aria-label="Arquitectura"><li>Raycast por rueda</li><li>Suspensión</li><li>Deslizamiento</li><li>Modelo de neumático</li><li>Transmisión</li><li>Fuerzas</li></ol><div class="retos"><div><b>A alta velocidad el coche vibraba y salía volando.</b><span>Subpasos fijos de 240 Hz independientes de los FPS.</span></div><div><b>El derrape se sentía como patinar sobre hielo.</b><span>Curva con pico y caída, y círculo de fricción combinado.</span></div><div><b>Los fantasmas de carrera ocupaban demasiado.</b><span>Grabación en buffer con posiciones y rotación comprimidas.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="3-0">Neumatico.luau</button><button class="tab" aria-pressed="false" data-t="3-1">Transmision.luau</button></div><pre id="c3-0" tabindex="0"><code><span class="c">--!strict</span>
-<span class="k">local</span> Neumatico = {}
+<span class="k">end</span>)</code></pre></div></article><article data-cat="physics"><header><span class="meta">Vehicle simulation · 2023–2025</span><h3>Neon Drift</h3><p>Custom driving physics: Pacejka-style tire curves, weight transfer, an engine torque curve and a gearbox.</p><ul class="tags"><li>Pacejka</li><li>Substep integration</li><li>VectorForce</li><li>buffer</li></ul></header>
+<ol class="flow" aria-label="Architecture"><li>Raycast per wheel</li><li>Suspension</li><li>Slip</li><li>Tire model</li><li>Drivetrain</li><li>Forces</li></ol><div class="retos"><div><b>At high speed the car shook and flew off.</b><span>Fixed 240 Hz substeps, independent of FPS.</span></div><div><b>Drifting felt like skating on ice.</b><span>A curve with peak and falloff, plus a combined friction circle.</span></div><div><b>Race ghosts took up too much space.</b><span>Buffer recording with compressed positions and rotation.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="3-0">Tire.luau</button><button class="tab" aria-pressed="false" data-t="3-1">Drivetrain.luau</button></div><pre id="c3-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">local</span> Tire = {}
 
-<span class="k">local</span> <span class="k">function</span> magica(x: number, B: number, C: number, E: number): number
+<span class="k">local</span> <span class="k">function</span> magic(x: number, B: number, C: number, E: number): number
 	<span class="k">local</span> bx = B * x
 	<span class="k">return</span> math.sin(C * math.atan(bx - E * (bx - math.atan(bx))))
 <span class="k">end</span>
 
-<span class="c">-- Devuelve fuerza longitudinal y lateral en el plano de contacto</span>
-<span class="k">function</span> Neumatico.fuerzas(vLong: number, vLat: number,
-	vRueda: number, carga: number, agarre: number): (number, number)
+<span class="c">-- Returns longitudinal and lateral force on the contact plane</span>
+<span class="k">function</span> Tire.forces(vLong: number, vLat: number,
+	vWheel: number, load: number, grip: number): (number, number)
 
 	<span class="k">local</span> base = math.max(math.abs(vLong), <span class="n">2</span>)
-	<span class="k">local</span> deslizamiento = (vRueda - vLong) / base
-	<span class="k">local</span> deriva = math.atan2(vLat, base)
+	<span class="k">local</span> slip = (vWheel - vLong) / base
+	<span class="k">local</span> slipAngle = math.atan2(vLat, base)
 
-	<span class="k">local</span> fx = magica(deslizamiento, <span class="n">10</span>, <span class="n">1.9</span>, <span class="n">0.97</span>)
-	<span class="k">local</span> fy = -magica(deriva, <span class="n">8</span>, <span class="n">1.3</span>, -<span class="n">1.6</span>)
+	<span class="k">local</span> fx = magic(slip, <span class="n">10</span>, <span class="n">1.9</span>, <span class="n">0.97</span>)
+	<span class="k">local</span> fy = -magic(slipAngle, <span class="n">8</span>, <span class="n">1.3</span>, -<span class="n">1.6</span>)
 
-	<span class="c">-- círculo de fricción: no se puede pedir todo a la vez</span>
+	<span class="c">-- friction circle: you can't ask for everything at once</span>
 	<span class="k">local</span> total = math.sqrt(fx * fx + fy * fy)
 	<span class="k">if</span> total &gt; <span class="n">1</span> <span class="k">then</span>
 		fx /= total
 		fy /= total
 	<span class="k">end</span>
 
-	<span class="k">local</span> limite = carga * agarre
-	<span class="k">return</span> fx * limite, fy * limite
+	<span class="k">local</span> maxForce = load * grip
+	<span class="k">return</span> fx * maxForce, fy * maxForce
 <span class="k">end</span>
 
-<span class="k">return</span> Neumatico</code></pre><pre id="c3-1" tabindex="0" hidden><code><span class="c">--!strict</span>
-<span class="k">local</span> RELACIONES = { <span class="n">3.4</span>, <span class="n">2.2</span>, <span class="n">1.6</span>, <span class="n">1.2</span>, <span class="n">0.95</span> }
-<span class="k">local</span> FINAL, RALENTI, CORTE = <span class="n">3.7</span>, <span class="n">900</span>, <span class="n">7500</span>
+<span class="k">return</span> Tire</code></pre><pre id="c3-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">local</span> RATIOS = { <span class="n">3.4</span>, <span class="n">2.2</span>, <span class="n">1.6</span>, <span class="n">1.2</span>, <span class="n">0.95</span> }
+<span class="k">local</span> FINAL, IDLE, REDLINE = <span class="n">3.7</span>, <span class="n">900</span>, <span class="n">7500</span>
 
-<span class="k">local</span> Transmision = { marcha = <span class="n">1</span>, rpm = RALENTI, espera = <span class="n">0</span> }
+<span class="k">local</span> Drivetrain = { gear = <span class="n">1</span>, rpm = IDLE, wait = <span class="n">0</span> }
 
-<span class="k">local</span> <span class="k">function</span> par(rpm: number): number
+<span class="k">local</span> <span class="k">function</span> torque(rpm: number): number
 	<span class="k">local</span> x = (rpm - <span class="n">4800</span>) / <span class="n">4000</span>
 	<span class="k">return</span> math.max(<span class="n">0</span>, <span class="n">320</span> * (<span class="n">1</span> - x * x))
 <span class="k">end</span>
 
-<span class="k">function</span> Transmision.paso(rueda: number, gas: number, dt: number): number
-	<span class="k">local</span> relacion = RELACIONES[Transmision.marcha] * FINAL
-	Transmision.rpm = math.clamp(
-		math.abs(rueda) * relacion * <span class="n">60</span> / (<span class="n">2</span> * math.pi), RALENTI, CORTE)
-	Transmision.espera = math.max(<span class="n">0</span>, Transmision.espera - dt)
+<span class="k">function</span> Drivetrain.step(wheel: number, gas: number, dt: number): number
+	<span class="k">local</span> ratio = RATIOS[Drivetrain.gear] * FINAL
+	Drivetrain.rpm = math.clamp(
+		math.abs(wheel) * ratio * <span class="n">60</span> / (<span class="n">2</span> * math.pi), IDLE, REDLINE)
+	Drivetrain.wait = math.max(<span class="n">0</span>, Drivetrain.wait - dt)
 
-	<span class="k">if</span> Transmision.espera == <span class="n">0</span> <span class="k">then</span>
-		<span class="k">if</span> Transmision.rpm &gt; <span class="n">6800</span> <span class="k">and</span> Transmision.marcha &lt; #RELACIONES <span class="k">then</span>
-			Transmision.marcha += <span class="n">1</span>
-			Transmision.espera = <span class="n">0.25</span>
-		elseif Transmision.rpm &lt; <span class="n">2800</span> <span class="k">and</span> Transmision.marcha &gt; <span class="n">1</span> <span class="k">then</span>
-			Transmision.marcha -= <span class="n">1</span>
-			Transmision.espera = <span class="n">0.25</span>
+	<span class="k">if</span> Drivetrain.wait == <span class="n">0</span> <span class="k">then</span>
+		<span class="k">if</span> Drivetrain.rpm &gt; <span class="n">6800</span> <span class="k">and</span> Drivetrain.gear &lt; #RATIOS <span class="k">then</span>
+			Drivetrain.gear += <span class="n">1</span>
+			Drivetrain.wait = <span class="n">0.25</span>
+		elseif Drivetrain.rpm &lt; <span class="n">2800</span> <span class="k">and</span> Drivetrain.gear &gt; <span class="n">1</span> <span class="k">then</span>
+			Drivetrain.gear -= <span class="n">1</span>
+			Drivetrain.wait = <span class="n">0.25</span>
 		<span class="k">end</span>
 	<span class="k">end</span>
 
-	<span class="k">if</span> Transmision.rpm &gt;= CORTE <span class="k">then</span> <span class="k">return</span> <span class="n">0</span> <span class="k">end</span>
-	<span class="k">return</span> par(Transmision.rpm) * gas * relacion
+	<span class="k">if</span> Drivetrain.rpm &gt;= REDLINE <span class="k">then</span> <span class="k">return</span> <span class="n">0</span> <span class="k">end</span>
+	<span class="k">return</span> torque(Drivetrain.rpm) * gas * ratio
 <span class="k">end</span>
 
-<span class="k">return</span> Transmision</code></pre></div></article><article data-cat="sistemas"><header><span class="meta">Terreno voxel procedural · 2026</span><h3>Mundo Fractal</h3><p>Mundo infinito editable por chunks, con generación determinista por semilla, mallas optimizadas y guardado solo de lo que el jugador cambia.</p><ul class="tags"><li>EditableMesh</li><li>Greedy meshing</li><li>math.noise</li><li>buffer</li></ul></header>
-<ol class="flow" aria-label="Arquitectura"><li>Semilla</li><li>Ruido fractal</li><li>Chunk en buffer</li><li>Greedy meshing</li><li>EditableMesh</li><li>Streaming por distancia</li></ol><div class="retos"><div><b>Una pieza por bloque era inviable.</b><span>Greedy meshing que fusiona caras contiguas iguales.</span></div><div><b>Cargar chunks provocaba tirones.</b><span>Cola por prioridad con presupuesto de milisegundos por frame.</span></div><div><b>Guardar el mundo entero no cabía en DataStore.</b><span>Solo se guardan las diferencias respecto a la semilla.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="4-0">Generador.luau</button><button class="tab" aria-pressed="false" data-t="4-1">Greedy.luau</button></div><pre id="c4-0" tabindex="0"><code><span class="c">--!strict</span>
-<span class="k">local</span> LADO, ALTO = <span class="n">16</span>, <span class="n">64</span>
-<span class="k">local</span> Generador = {}
+<span class="k">return</span> Drivetrain</code></pre></div></article><article data-cat="systems"><header><span class="meta">Procedural voxel terrain · 2026</span><h3>Fractal World</h3><p>An infinite, editable chunked world with deterministic seeded generation, optimized meshes and saving of only what the player changes.</p><ul class="tags"><li>EditableMesh</li><li>Greedy meshing</li><li>math.noise</li><li>buffer</li></ul></header>
+<ol class="flow" aria-label="Architecture"><li>Seed</li><li>Fractal noise</li><li>Chunk buffer</li><li>Greedy meshing</li><li>EditableMesh</li><li>Distance streaming</li></ol><div class="retos"><div><b>One part per block was not viable.</b><span>Greedy meshing that merges identical adjacent faces.</span></div><div><b>Loading chunks caused stutters.</b><span>A priority queue with a millisecond budget per frame.</span></div><div><b>The whole world didn't fit in DataStore.</b><span>Only the differences from the seed are saved.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="4-0">Generator.luau</button><button class="tab" aria-pressed="false" data-t="4-1">Greedy.luau</button></div><pre id="c4-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">local</span> SIZE, HEIGHT = <span class="n">16</span>, <span class="n">64</span>
+<span class="k">local</span> Generator = {}
 
-<span class="k">local</span> <span class="k">function</span> fbm(x: number, z: number, semilla: number): number
-	<span class="k">local</span> suma, amplitud, frecuencia = <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span> / <span class="n">96</span>
+<span class="k">local</span> <span class="k">function</span> fbm(x: number, z: number, seed: number): number
+	<span class="k">local</span> sum, amplitude, frequency = <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span> / <span class="n">96</span>
 	<span class="k">for</span> _ = <span class="n">1</span>, <span class="n">4</span> <span class="k">do</span>
-		suma += math.noise(x * frecuencia, semilla, z * frecuencia) * amplitud
-		amplitud *= <span class="n">0.5</span>
-		frecuencia *= <span class="n">2</span>
+		sum += math.noise(x * frequency, seed, z * frequency) * amplitude
+		amplitude *= <span class="n">0.5</span>
+		frequency *= <span class="n">2</span>
 	<span class="k">end</span>
-	<span class="k">return</span> suma
+	<span class="k">return</span> sum
 <span class="k">end</span>
 
-<span class="k">local</span> <span class="k">function</span> indice(x: number, y: number, z: number): number
-	<span class="k">return</span> x + z * LADO + y * LADO * LADO
+<span class="k">local</span> <span class="k">function</span> index(x: number, y: number, z: number): number
+	<span class="k">return</span> x + z * SIZE + y * SIZE * SIZE
 <span class="k">end</span>
 
-<span class="k">function</span> Generador.chunk(cx: number, cz: number, semilla: number): buffer
-	<span class="k">local</span> datos = buffer.create(LADO * LADO * ALTO)
+<span class="k">function</span> Generator.chunk(cx: number, cz: number, seed: number): buffer
+	<span class="k">local</span> data = buffer.create(SIZE * SIZE * HEIGHT)
 
-	<span class="k">for</span> x = <span class="n">0</span>, LADO - <span class="n">1</span> <span class="k">do</span>
-		<span class="k">for</span> z = <span class="n">0</span>, LADO - <span class="n">1</span> <span class="k">do</span>
-			<span class="k">local</span> n = fbm(cx * LADO + x, cz * LADO + z, semilla + <span class="n">0.5</span>)
-			<span class="k">local</span> altura = math.clamp(math.floor(<span class="n">28</span> + n * <span class="n">22</span>), <span class="n">1</span>, ALTO - <span class="n">1</span>)
+	<span class="k">for</span> x = <span class="n">0</span>, SIZE - <span class="n">1</span> <span class="k">do</span>
+		<span class="k">for</span> z = <span class="n">0</span>, SIZE - <span class="n">1</span> <span class="k">do</span>
+			<span class="k">local</span> n = fbm(cx * SIZE + x, cz * SIZE + z, seed + <span class="n">0.5</span>)
+			<span class="k">local</span> height = math.clamp(math.floor(<span class="n">28</span> + n * <span class="n">22</span>), <span class="n">1</span>, HEIGHT - <span class="n">1</span>)
 
-			<span class="k">for</span> y = <span class="n">0</span>, altura <span class="k">do</span>
-				<span class="k">local</span> tipo = <span class="k">if</span> y == altura <span class="k">then</span> <span class="n">1</span>
-					elseif y &gt; altura - <span class="n">4</span> <span class="k">then</span> <span class="n">2</span> <span class="k">else</span> <span class="n">3</span>
-				buffer.writeu8(datos, indice(x, y, z), tipo)
+			<span class="k">for</span> y = <span class="n">0</span>, height <span class="k">do</span>
+				<span class="k">local</span> kind = <span class="k">if</span> y == height <span class="k">then</span> <span class="n">1</span>
+					elseif y &gt; height - <span class="n">4</span> <span class="k">then</span> <span class="n">2</span> <span class="k">else</span> <span class="n">3</span>
+				buffer.writeu8(data, index(x, y, z), kind)
 			<span class="k">end</span>
 		<span class="k">end</span>
 	<span class="k">end</span>
-	<span class="k">return</span> datos
+	<span class="k">return</span> data
 <span class="k">end</span>
 
-Generador.indice = indice
-<span class="k">return</span> Generador</code></pre><pre id="c4-1" tabindex="0" hidden><code><span class="c">--!strict</span>
-export type Quad = { x: number, y: number, w: number, h: number, tipo: number }
+Generator.index = index
+<span class="k">return</span> Generator</code></pre><pre id="c4-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+export type Quad = { x: number, y: number, w: number, h: number, kind: number }
 
-<span class="c">-- Fusiona una capa 2D de caras en los menos rectángulos posibles</span>
-<span class="k">return</span> <span class="k">function</span>(mascara: { number }, ancho: number, alto: number): { Quad }
+<span class="c">-- Merge a 2D layer of faces into as few rectangles as possible</span>
+<span class="k">return</span> <span class="k">function</span>(mask: { number }, width: number, rows: number): { Quad }
 	<span class="k">local</span> quads: { Quad } = {}
 
-	<span class="k">for</span> y = <span class="n">0</span>, alto - <span class="n">1</span> <span class="k">do</span>
+	<span class="k">for</span> y = <span class="n">0</span>, rows - <span class="n">1</span> <span class="k">do</span>
 		<span class="k">local</span> x = <span class="n">0</span>
-		<span class="k">while</span> x &lt; ancho <span class="k">do</span>
-			<span class="k">local</span> tipo = mascara[y * ancho + x + <span class="n">1</span>]
-			<span class="k">if</span> tipo == <span class="n">0</span> <span class="k">then</span>
+		<span class="k">while</span> x &lt; width <span class="k">do</span>
+			<span class="k">local</span> kind = mask[y * width + x + <span class="n">1</span>]
+			<span class="k">if</span> kind == <span class="n">0</span> <span class="k">then</span>
 				x += <span class="n">1</span>
 				<span class="k">continue</span>
 			<span class="k">end</span>
 
 			<span class="k">local</span> w = <span class="n">1</span>
-			<span class="k">while</span> x + w &lt; ancho <span class="k">and</span> mascara[y * ancho + x + w + <span class="n">1</span>] == tipo <span class="k">do</span>
+			<span class="k">while</span> x + w &lt; width <span class="k">and</span> mask[y * width + x + w + <span class="n">1</span>] == kind <span class="k">do</span>
 				w += <span class="n">1</span>
 			<span class="k">end</span>
 
 			<span class="k">local</span> h = <span class="n">1</span>
-			<span class="k">local</span> crece = <span class="k">true</span>
-			<span class="k">while</span> crece <span class="k">and</span> y + h &lt; alto <span class="k">do</span>
+			<span class="k">local</span> grows = <span class="k">true</span>
+			<span class="k">while</span> grows <span class="k">and</span> y + h &lt; rows <span class="k">do</span>
 				<span class="k">for</span> k = <span class="n">0</span>, w - <span class="n">1</span> <span class="k">do</span>
-					<span class="k">if</span> mascara[(y + h) * ancho + x + k + <span class="n">1</span>] ~= tipo <span class="k">then</span>
-						crece = <span class="k">false</span>
+					<span class="k">if</span> mask[(y + h) * width + x + k + <span class="n">1</span>] ~= kind <span class="k">then</span>
+						grows = <span class="k">false</span>
 						break
 					<span class="k">end</span>
 				<span class="k">end</span>
-				<span class="k">if</span> crece <span class="k">then</span> h += <span class="n">1</span> <span class="k">end</span>
+				<span class="k">if</span> grows <span class="k">then</span> h += <span class="n">1</span> <span class="k">end</span>
 			<span class="k">end</span>
 
 			<span class="k">for</span> dy = <span class="n">0</span>, h - <span class="n">1</span> <span class="k">do</span>
 				<span class="k">for</span> dx = <span class="n">0</span>, w - <span class="n">1</span> <span class="k">do</span>
-					mascara[(y + dy) * ancho + x + dx + <span class="n">1</span>] = <span class="n">0</span>
+					mask[(y + dy) * width + x + dx + <span class="n">1</span>] = <span class="n">0</span>
 				<span class="k">end</span>
 			<span class="k">end</span>
 
-			table.insert(quads, { x = x, y = y, w = w, h = h, tipo = tipo })
+			table.insert(quads, { x = x, y = y, w = w, h = h, kind = kind })
 			x += w
 		<span class="k">end</span>
 	<span class="k">end</span>
 	<span class="k">return</span> quads
-<span class="k">end</span></code></pre></div></article><article data-cat="interfaz"><header><span class="meta">Framework reactivo de interfaz · 2022–2026</span><h3>Prisma UI</h3><p>Librería propia para construir interfaces que se actualizan solas. Señales con dependencias automáticas, listas con claves y componentes que limpian todo al destruirse.</p><ul class="tags"><li>Reactividad</li><li>Luau tipado</li><li>Metatablas</li><li>Gestión de memoria</li></ul></header>
-<ol class="flow" aria-label="Arquitectura"><li>Señal</li><li>Grafo de dependencias</li><li>Lote por frame</li><li>Reconciliador con claves</li><li>Instancias</li></ol><div class="retos"><div><b>Cada cambio redibujaba el inventario entero.</b><span>Solo se recalcula lo que leyó la señal modificada.</span></div><div><b>Quedaban conexiones vivas al cerrar menús.</b><span>Cada ámbito guarda sus limpiezas y las ejecuta al destruirse.</span></div><div><b>Reordenar la lista recreaba cientos de iconos.</b><span>Reconciliación por clave que reutiliza las instancias.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="5-0">Senales.luau</button><button class="tab" aria-pressed="false" data-t="5-1">Lista.luau</button></div><pre id="c5-0" tabindex="0"><code><span class="c">--!strict</span>
-<span class="k">local</span> Senales = {}
-<span class="k">local</span> observador: any = <span class="k">nil</span>
+<span class="k">end</span></code></pre></div></article><article data-cat="interface"><header><span class="meta">Reactive UI framework · 2022–2026</span><h3>Prism UI</h3><p>A custom library for self-updating interfaces. Signals with automatic dependencies, keyed lists and components that clean everything up when destroyed.</p><ul class="tags"><li>Reactivity</li><li>Typed Luau</li><li>Metatables</li><li>Memory management</li></ul></header>
+<ol class="flow" aria-label="Architecture"><li>Signal</li><li>Dependency graph</li><li>Per-frame batching</li><li>Keyed reconciler</li><li>Instances</li></ol><div class="retos"><div><b>Every change redrew the whole inventory.</b><span>Only what read the changed signal is recomputed.</span></div><div><b>Connections stayed alive after closing menus.</b><span>Each scope stores its cleanups and runs them when destroyed.</span></div><div><b>Reordering the list recreated hundreds of icons.</b><span>Keyed reconciliation that reuses instances.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="5-0">Signals.luau</button><button class="tab" aria-pressed="false" data-t="5-1">List.luau</button></div><pre id="c5-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">local</span> Signals = {}
+<span class="k">local</span> observer: any = <span class="k">nil</span>
 
-<span class="k">local</span> <span class="k">function</span> soltar(efecto: any)
-	<span class="k">for</span> suscriptores <span class="k">in</span> efecto.fuentes <span class="k">do</span>
-		suscriptores[efecto] = <span class="k">nil</span>
+<span class="k">local</span> <span class="k">function</span> release(effect: any)
+	<span class="k">for</span> subscribers <span class="k">in</span> effect.sources <span class="k">do</span>
+		subscribers[effect] = <span class="k">nil</span>
 	<span class="k">end</span>
-	table.clear(efecto.fuentes)
+	table.clear(effect.sources)
 <span class="k">end</span>
 
-<span class="k">function</span> Senales.estado&lt;T&gt;(inicial: T): (() -&gt; T, (T) -&gt; ())
-	<span class="k">local</span> valor = inicial
-	<span class="k">local</span> suscriptores: { [any]: boolean } = {}
+<span class="k">function</span> Signals.state&lt;T&gt;(initial: T): (() -&gt; T, (T) -&gt; ())
+	<span class="k">local</span> value = initial
+	<span class="k">local</span> subscribers: { [any]: boolean } = {}
 
-	<span class="k">local</span> <span class="k">function</span> leer(): T
-		<span class="k">if</span> observador <span class="k">then</span>
-			suscriptores[observador] = <span class="k">true</span>
-			observador.fuentes[suscriptores] = <span class="k">true</span>
+	<span class="k">local</span> <span class="k">function</span> read(): T
+		<span class="k">if</span> observer <span class="k">then</span>
+			subscribers[observer] = <span class="k">true</span>
+			observer.sources[subscribers] = <span class="k">true</span>
 		<span class="k">end</span>
-		<span class="k">return</span> valor
+		<span class="k">return</span> value
 	<span class="k">end</span>
 
-	<span class="k">local</span> <span class="k">function</span> escribir(nuevo: T)
-		<span class="k">if</span> nuevo == valor <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
-		valor = nuevo
-		<span class="k">for</span> efecto <span class="k">in</span> table.clone(suscriptores) <span class="k">do</span>
-			efecto.ejecutar()
+	<span class="k">local</span> <span class="k">function</span> write(newValue: T)
+		<span class="k">if</span> newValue == value <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
+		value = newValue
+		<span class="k">for</span> effect <span class="k">in</span> table.clone(subscribers) <span class="k">do</span>
+			effect.execute()
 		<span class="k">end</span>
 	<span class="k">end</span>
 
-	<span class="k">return</span> leer, escribir
+	<span class="k">return</span> read, write
 <span class="k">end</span>
 
-<span class="k">function</span> Senales.efecto(fn: () -&gt; ()): () -&gt; ()
-	<span class="k">local</span> efecto = { fuentes = {} } :: any
+<span class="k">function</span> Signals.effect(fn: () -&gt; ()): () -&gt; ()
+	<span class="k">local</span> effect = { sources = {} } :: any
 
-	<span class="k">function</span> efecto.ejecutar()
-		soltar(efecto)
-		<span class="k">local</span> anterior = observador
-		observador = efecto
+	<span class="k">function</span> effect.execute()
+		release(effect)
+		<span class="k">local</span> previous = observer
+		observer = effect
 		<span class="k">local</span> ok, err = pcall(fn)
-		observador = anterior
+		observer = previous
 		<span class="k">if</span> <span class="k">not</span> ok <span class="k">then</span> warn(err) <span class="k">end</span>
 	<span class="k">end</span>
 
-	efecto.ejecutar()
-	<span class="k">return</span> <span class="k">function</span>() soltar(efecto) <span class="k">end</span>
+	effect.execute()
+	<span class="k">return</span> <span class="k">function</span>() release(effect) <span class="k">end</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Senales</code></pre><pre id="c5-1" tabindex="0" hidden><code><span class="c">--!strict</span>
-<span class="k">local</span> Senales = require(script.Parent.Senales)
+<span class="k">return</span> Signals</code></pre><pre id="c5-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">local</span> Signals = require(script.Parent.Signals)
 
-type Ficha = { gui: GuiObject, limpiar: () -&gt; () }
+type Card = { gui: GuiObject, cleanup: () -&gt; () }
 
-<span class="k">return</span> <span class="k">function</span>&lt;T&gt;(leer: () -&gt; { T }, clave: (T) -&gt; string,
-	crear: (T) -&gt; (GuiObject, () -&gt; ()), padre: Instance)
+<span class="k">return</span> <span class="k">function</span>&lt;T&gt;(read: () -&gt; { T }, key: (T) -&gt; string,
+	create: (T) -&gt; (GuiObject, () -&gt; ()), parent: Instance)
 
-	<span class="k">local</span> fichas: { [string]: Ficha } = {}
+	<span class="k">local</span> cards: { [string]: Card } = {}
 
-	<span class="k">local</span> parar = Senales.efecto(<span class="k">function</span>()
-		<span class="k">local</span> vistas: { [string]: boolean } = {}
+	<span class="k">local</span> stop = Signals.effect(<span class="k">function</span>()
+		<span class="k">local</span> seen: { [string]: boolean } = {}
 
-		<span class="k">for</span> orden, elemento <span class="k">in</span> leer() <span class="k">do</span>
-			<span class="k">local</span> id = clave(elemento)
-			vistas[id] = <span class="k">true</span>
+		<span class="k">for</span> order, element <span class="k">in</span> read() <span class="k">do</span>
+			<span class="k">local</span> id = key(element)
+			seen[id] = <span class="k">true</span>
 
-			<span class="k">local</span> ficha = fichas[id]
-			<span class="k">if</span> <span class="k">not</span> ficha <span class="k">then</span>
-				<span class="k">local</span> gui, limpiar = crear(elemento)
-				gui.Parent = padre
-				ficha = { gui = gui, limpiar = limpiar }
-				fichas[id] = ficha
+			<span class="k">local</span> card = cards[id]
+			<span class="k">if</span> <span class="k">not</span> card <span class="k">then</span>
+				<span class="k">local</span> gui, cleanup = create(element)
+				gui.Parent = parent
+				card = { gui = gui, cleanup = cleanup }
+				cards[id] = card
 			<span class="k">end</span>
-			ficha.gui.LayoutOrder = orden
+			card.gui.LayoutOrder = order
 		<span class="k">end</span>
 
-		<span class="k">for</span> id, ficha <span class="k">in</span> fichas <span class="k">do</span>
-			<span class="k">if</span> <span class="k">not</span> vistas[id] <span class="k">then</span>
-				ficha.limpiar()
-				ficha.gui:Destroy()
-				fichas[id] = <span class="k">nil</span>
+		<span class="k">for</span> id, card <span class="k">in</span> cards <span class="k">do</span>
+			<span class="k">if</span> <span class="k">not</span> seen[id] <span class="k">then</span>
+				card.cleanup()
+				card.gui:Destroy()
+				cards[id] = <span class="k">nil</span>
 			<span class="k">end</span>
 		<span class="k">end</span>
 	<span class="k">end</span>)
 
 	<span class="k">return</span> <span class="k">function</span>()
-		parar()
-		<span class="k">for</span> _, ficha <span class="k">in</span> fichas <span class="k">do</span>
-			ficha.limpiar()
-			ficha.gui:Destroy()
+		stop()
+		<span class="k">for</span> _, card <span class="k">in</span> cards <span class="k">do</span>
+			card.cleanup()
+			card.gui:Destroy()
 		<span class="k">end</span>
-		table.clear(fichas)
+		table.clear(cards)
 	<span class="k">end</span>
+<span class="k">end</span></code></pre></div></article><article data-cat="systems"><header><span class="meta">Data storage and search · 2026</span><h3>Data Search</h3><p>An in-memory record store in pure Luau: schema validation, full-text search that tolerates typos and accents, range filters, sorting, pagination and aggregations.</p><ul class="tags"><li>Inverted index</li><li>Binary search</li><li>Damerau-Levenshtein</li><li>LRU cache</li></ul><p><a href="https://github.com/ca5pi/Capi-Portfolio/blob/main/SistemaBusqueda.luau">Full source on GitHub</a> (written with Spanish identifiers)</p></header>
+<ol class="flow" aria-label="Architecture"><li>Schema validation</li><li>Indexing</li><li>Query cache</li><li>Candidate selection</li><li>Ranking</li><li>Pagination</li></ol><div class="retos"><div><b>Typos returned no results.</b><span>Fuzzy matching with an edit distance that scales with word length.</span></div><div><b>Range filters scanned every record.</b><span>Sorted indexes queried with binary search.</span></div><div><b>Cached results could go stale.</b><span>Every insert, update or delete clears the cache.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="6-0">SortedIndex.luau</button><button class="tab" aria-pressed="false" data-t="6-1">LRUCache.luau</button></div><pre id="c6-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="c">-- First position whose value is &gt;= (or &gt; if strict) the given one</span>
+<span class="k">function</span> SortedIndex.bound(self: SortedIndex, value: any, strict: boolean): number
+	<span class="k">local</span> low, high = <span class="n">1</span>, #self.entries + <span class="n">1</span>
+	<span class="k">while</span> low &lt; high <span class="k">do</span>
+		<span class="k">local</span> mid = (low + high) // <span class="n">2</span>
+		<span class="k">local</span> result = compare(self.entries[mid].value, value)
+		<span class="k">if</span> result &lt; <span class="n">0</span> <span class="k">or</span> (strict <span class="k">and</span> result == <span class="n">0</span>) <span class="k">then</span>
+			low = mid + <span class="n">1</span>
+		<span class="k">else</span>
+			high = mid
+		<span class="k">end</span>
+	<span class="k">end</span>
+	<span class="k">return</span> low
+<span class="k">end</span>
+
+<span class="k">function</span> SortedIndex.add(self: SortedIndex, value: any, id: number)
+	<span class="k">local</span> position = self:bound(value, <span class="k">true</span>)
+	table.insert(self.entries, position, { value = value, id = id })
+<span class="k">end</span></code></pre><pre id="c6-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">function</span> LRUCache.get(self: LRUCache, key: string): any
+	<span class="k">local</span> value = self.data[key]
+	<span class="k">if</span> value == <span class="k">nil</span> <span class="k">then</span>
+		<span class="k">return</span> <span class="k">nil</span>
+	<span class="k">end</span>
+
+	<span class="k">local</span> position = table.find(self.order, key)
+	<span class="k">if</span> position <span class="k">then</span>
+		table.remove(self.order, position)
+		table.insert(self.order, key)
+	<span class="k">end</span>
+	<span class="k">return</span> value
+<span class="k">end</span>
+
+<span class="k">function</span> LRUCache.set(self: LRUCache, key: string, value: any)
+	<span class="k">if</span> self.data[key] == <span class="k">nil</span> <span class="k">then</span>
+		<span class="k">if</span> #self.order &gt;= self.capacity <span class="k">then</span>
+			<span class="k">local</span> oldest = table.remove(self.order, <span class="n">1</span>)
+			<span class="k">if</span> oldest <span class="k">then</span>
+				self.data[oldest] = <span class="k">nil</span>
+			<span class="k">end</span>
+		<span class="k">end</span>
+		table.insert(self.order, key)
+	<span class="k">end</span>
+	self.data[key] = value
 <span class="k">end</span></code></pre></div></article></section>
-<section id="trayectoria"><h2>Trayectoria</h2><dl>
-<dt>2021</dt><dd>Primeros scripts en Luau.</dd>
-<dt>2022</dt><dd>Encargos de interfaces e inventarios para otros creadores.</dd>
-<dt>2023</dt><dd>Físicas de vehículos y paso a una arquitectura modular.</dd>
-<dt>2024</dt><dd>Economías y guardado de datos en simuladores.</dd>
-<dt>2025–2026</dt><dd>Combate con validación en servidor e IA para juegos cooperativos.</dd></dl></section>
+<section id="timeline"><h2>Timeline</h2><dl>
+<dt>2021</dt><dd>First Luau scripts.</dd>
+<dt>2022</dt><dd>UI and inventory commissions for other creators.</dd>
+<dt>2023</dt><dd>Vehicle physics and a move to modular architecture.</dd>
+<dt>2024</dt><dd>Economies and data saving in simulators.</dd>
+<dt>2025–2026</dt><dd>Server-validated combat and AI for co-op games.</dd></dl></section>
 <section id="stack"><h2>Stack</h2><div class="skills">
-<div><h3>Servidor</h3><p>DataStore, MemoryStore, MessagingService, validación de remotos.</p></div>
-<div><h3>Jugabilidad</h3><p>Combate, pathfinding, raycasting, físicas y misiones.</p></div>
-<div><h3>Cliente</h3><p>UI adaptable, TweenService, soporte para móvil y mando.</p></div>
-<div><h3>Flujo de trabajo</h3><p>Rojo, Git, ModuleScripts y código tipado y comentado.</p></div></div></section>
-<section id="contacto"><div class="contact"><h2 style="margin:0">¿Hablamos de tu juego?</h2><p>Cuéntame qué sistema necesitas y para cuándo.</p>
-<div class="row"><code id="dc">burriagas</code></div><button class="btn p" id="copy">Copiar usuario de Discord</button></div></section>
-<footer>Los proyectos de esta página son ejemplos conceptuales.</footer></div>
+<div><h3>Server</h3><p>DataStore, MemoryStore, MessagingService, remote validation.</p></div>
+<div><h3>Gameplay</h3><p>Combat, pathfinding, raycasting, physics and quests.</p></div>
+<div><h3>Client</h3><p>Responsive UI, TweenService, mobile and gamepad support.</p></div>
+<div><h3>Workflow</h3><p>Rojo, Git, ModuleScripts and typed, commented code.</p></div></div></section>
+<section id="contact"><div class="contact"><h2 style="margin:0">Shall we talk about your game?</h2><p>Tell me which system you need and by when.</p>
+<div class="row"><code id="dc">burriagas</code></div><button class="btn p" id="copy">Copy Discord username</button></div></section>
+<footer>The projects on this page are conceptual examples, except Data Search, whose full source is linked.</footer></div>
 <script>
 const bs=document.querySelectorAll('[data-f]');
 bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
-document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.f!=='todo'&&a.dataset.cat!==b.dataset.f)});
+document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.f!=='all'&&a.dataset.cat!==b.dataset.f)});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{const box=t.closest('.code');
 box.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===t));
 box.querySelectorAll('pre').forEach(p=>p.hidden=p.id!=='c'+t.dataset.t)});
 const c=document.getElementById('copy'),d=document.getElementById('dc');
-c.onclick=()=>{const sel=()=>{getSelection().selectAllChildren(d);c.textContent='Seleccionado, cópialo'};
-try{navigator.clipboard.writeText(d.textContent).then(()=>c.textContent='Copiado',sel)}catch(e){sel()}};
+c.onclick=()=>{const sel=()=>{getSelection().selectAllChildren(d);c.textContent='Selected, copy it'};
+try{navigator.clipboard.writeText(d.textContent).then(()=>c.textContent='Copied',sel)}catch(e){sel()}};
 </script>
 </body>
 </html>

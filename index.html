@@ -61,10 +61,10 @@ body{margin:0}[hidden]{display:none!important}
 <nav><b>Capi</b><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
 <section class="hero"><div>
 <h1>Roblox scripter. <span>Code that holds up</span> on a full server.</h1>
-<p>I'm Capi and I've been programming in Luau for 5 years: netcode, cross-server economies, parallel AI, physics and interfaces. I like the server to be in charge and the player never to notice the wait.</p>
+<p>I'm Capi and I've been programming in Luau for 2 years: netcode, cross-server economies, parallel AI, physics and interfaces. I like the server to be in charge and the player never to notice the wait.</p>
 <div class="row"><a class="btn p" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div>
 </div>
-<div class="out"><small>Output</small><i>&gt;</i> require(Capi).profile()<br>experience: <em>"5 years (since 2021)"</em><br>language: <em>"Luau, strictly typed"</em><br>specialty: <em>"server systems"</em><br>tools: <em>"Studio, Rojo, Git"</em><br>commissions: <em>"open"</em></div>
+<div class="out"><small>Output</small><i>&gt;</i> require(Capi).profile()<br>experience: <em>"2 years (since 2024)"</em><br>language: <em>"Luau, strictly typed"</em><br>specialty: <em>"server systems"</em><br>tools: <em>"Studio, Rojo, Git"</em><br>commissions: <em>"open"</em></div>
 </section>
 <section id="projects"><h2>Projects</h2><div class="row filters"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="combat" aria-pressed="false">Combat</button><button class="btn" data-f="systems" aria-pressed="false">Systems</button><button class="btn" data-f="ai" aria-pressed="false">AI</button><button class="btn" data-f="physics" aria-pressed="false">Physics</button><button class="btn" data-f="interface" aria-pressed="false">Interface</button></div><article data-cat="combat"><header><span class="meta">Competitive combat netcode · 2025–2026</span><h3>Runic Edge</h3><p>PvP combat framework with an authoritative server, client prediction and lag compensation. The server rewinds hitboxes to the exact moment the attacker saw.</p><ul class="tags"><li>Lag compensation</li><li>buffer</li><li>UnreliableRemoteEvent</li><li>FSM</li></ul></header>
 <ol class="flow" aria-label="Architecture"><li>Client input</li><li>Local prediction</li><li>Binary buffer</li><li>Server rewind</li><li>Validation</li><li>Reconciliation</li></ol><div class="retos"><div><b>At 150 ms ping, fair hits were missing.</b><span>A 60 Hz ring buffer of positions, interpolated to the attacker's timestamp.</span></div><div><b>An exploiter could fake the time to rewind in their favor.</b><span>The window is capped using server-measured ping, and future timestamps are rejected.</span></div><div><b>Traffic grew with every player.</b><span>Buffer packets over UnreliableRemoteEvent, acknowledged by sequence number.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="0-0">History.luau</button><button class="tab" aria-pressed="false" data-t="0-1">Validator.luau</button><button class="tab" aria-pressed="false" data-t="0-2">Prediction.luau</button></div><pre id="c0-0" tabindex="0"><code><span class="c">--!strict</span>
@@ -394,7 +394,7 @@ RunService.Heartbeat:ConnectParallel(<span class="k">function</span>(dt)
 	<span class="k">for</span> i, part <span class="k">in</span> group <span class="k">do</span>
 		<span class="k">if</span> targets[i] <span class="k">then</span> part.CFrame = targets[i] <span class="k">end</span>
 	<span class="k">end</span>
-<span class="k">end</span>)</code></pre></div></article><article data-cat="physics"><header><span class="meta">Vehicle simulation · 2023–2025</span><h3>Neon Drift</h3><p>Custom driving physics: Pacejka-style tire curves, weight transfer, an engine torque curve and a gearbox.</p><ul class="tags"><li>Pacejka</li><li>Substep integration</li><li>VectorForce</li><li>buffer</li></ul></header>
+<span class="k">end</span>)</code></pre></div></article><article data-cat="physics"><header><span class="meta">Vehicle simulation · 2024–2025</span><h3>Neon Drift</h3><p>Custom driving physics: Pacejka-style tire curves, weight transfer, an engine torque curve and a gearbox.</p><ul class="tags"><li>Pacejka</li><li>Substep integration</li><li>VectorForce</li><li>buffer</li></ul></header>
 <ol class="flow" aria-label="Architecture"><li>Raycast per wheel</li><li>Suspension</li><li>Slip</li><li>Tire model</li><li>Drivetrain</li><li>Forces</li></ol><div class="retos"><div><b>At high speed the car shook and flew off.</b><span>Fixed 240 Hz substeps, independent of FPS.</span></div><div><b>Drifting felt like skating on ice.</b><span>A curve with peak and falloff, plus a combined friction circle.</span></div><div><b>Race ghosts took up too much space.</b><span>Buffer recording with compressed positions and rotation.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="3-0">Tire.luau</button><button class="tab" aria-pressed="false" data-t="3-1">Drivetrain.luau</button></div><pre id="c3-0" tabindex="0"><code><span class="c">--!strict</span>
 <span class="k">local</span> Tire = {}
 
@@ -538,7 +538,7 @@ export type Quad = { x: number, y: number, w: number, h: number, kind: number }
 		<span class="k">end</span>
 	<span class="k">end</span>
 	<span class="k">return</span> quads
-<span class="k">end</span></code></pre></div></article><article data-cat="interface"><header><span class="meta">Reactive UI framework · 2022–2026</span><h3>Prism UI</h3><p>A custom library for self-updating interfaces. Signals with automatic dependencies, keyed lists and components that clean everything up when destroyed.</p><ul class="tags"><li>Reactivity</li><li>Typed Luau</li><li>Metatables</li><li>Memory management</li></ul></header>
+<span class="k">end</span></code></pre></div></article><article data-cat="interface"><header><span class="meta">Reactive UI framework · 2024–2026</span><h3>Prism UI</h3><p>A custom library for self-updating interfaces. Signals with automatic dependencies, keyed lists and components that clean everything up when destroyed.</p><ul class="tags"><li>Reactivity</li><li>Typed Luau</li><li>Metatables</li><li>Memory management</li></ul></header>
 <ol class="flow" aria-label="Architecture"><li>Signal</li><li>Dependency graph</li><li>Per-frame batching</li><li>Keyed reconciler</li><li>Instances</li></ol><div class="retos"><div><b>Every change redrew the whole inventory.</b><span>Only what read the changed signal is recomputed.</span></div><div><b>Connections stayed alive after closing menus.</b><span>Each scope stores its cleanups and runs them when destroyed.</span></div><div><b>Reordering the list recreated hundreds of icons.</b><span>Keyed reconciliation that reuses instances.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="5-0">Signals.luau</button><button class="tab" aria-pressed="false" data-t="5-1">List.luau</button></div><pre id="c5-0" tabindex="0"><code><span class="c">--!strict</span>
 <span class="k">local</span> Signals = {}
 <span class="k">local</span> observer: any = <span class="k">nil</span>
@@ -681,11 +681,9 @@ type Card = { gui: GuiObject, cleanup: () -&gt; () }
 	self.data[key] = value
 <span class="k">end</span></code></pre></div></article></section>
 <section id="timeline"><h2>Timeline</h2><dl>
-<dt>2021</dt><dd>First Luau scripts.</dd>
-<dt>2022</dt><dd>UI and inventory commissions for other creators.</dd>
-<dt>2023</dt><dd>Vehicle physics and a move to modular architecture.</dd>
-<dt>2024</dt><dd>Economies and data saving in simulators.</dd>
-<dt>2025–2026</dt><dd>Server-validated combat and AI for co-op games.</dd></dl></section>
+<dt>2024</dt><dd>First Luau scripts, vehicle physics and data saving.</dd>
+<dt>2025</dt><dd>Parallel AI and a move to modular architecture.</dd>
+<dt>2026</dt><dd>Server-validated combat, procedural terrain and data search.</dd></dl></section>
 <section id="stack"><h2>Stack</h2><div class="skills">
 <div><h3>Server</h3><p>DataStore, MemoryStore, MessagingService, remote validation.</p></div>
 <div><h3>Gameplay</h3><p>Combat, pathfinding, raycasting, physics and quests.</p></div>

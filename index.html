@@ -3,71 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capi's Portfolio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<title>Capi · Roblox scripter</title>
+<meta name="description" content="Portfolio of Capi, a Roblox scripter working in Luau: netcode, cross-server economies, parallel AI, physics and interfaces.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: header with Output console, projects as scripts (card + code), timeline, stack, contact */
-:root{--bg:#eef1f6;--panel:#fff;--fg:#141a26;--mute:#586277;--line:#cfd6e4;--accent:#1463d9;--on:#fff;--ok:#12805c;--code:#101624;--ct:#d8e1f3;--kw:#ff8aa8;--st:#9be28f;--cm:#7f8ba6;--nu:#ffc66d;
---d:'Chakra Petch',system-ui,sans-serif;--b:'IBM Plex Sans',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--panel:#1a202c;--fg:#e8edf7;--mute:#98a3ba;--line:#2c3547;--accent:#5aa2ff;--on:#08111f;--ok:#4fd1a1;--code:#0b0f18;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12161f;--panel:#1a202c;--fg:#e8edf7;--mute:#98a3ba;--line:#2c3547;--accent:#5aa2ff;--on:#08111f;--ok:#4fd1a1;--code:#0b0f18;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--b)}
-.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--d);line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.3rem,7vw,4.2rem)}h2{font-size:1.8rem;margin-bottom:20px}h3{font-size:1.35rem}
-a{color:var(--accent)}p{margin:0;max-width:62ch}
-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
-nav b{font:700 1.2rem var(--d);margin-right:auto}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--fg)}
-section{padding-block:56px 0;scroll-margin-top:16px}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero>div:not(.out){display:grid;gap:18px;min-width:0}
-.hero h1 span{color:var(--accent)}
-.btn{font:600 .95rem var(--b);padding:10px 18px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;cursor:pointer;text-decoration:none}
-.btn.p{background:var(--accent);border-color:var(--accent);color:var(--on)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.out,pre{background:var(--code);color:var(--ct);border-radius:8px;font:.82rem/1.7 var(--m);margin:0}
-.out{padding:16px;min-width:0;overflow-wrap:anywhere}.out small{display:block;color:var(--cm);border-bottom:1px solid #27304a;margin-bottom:8px;font-size:inherit}
-.out i{font-style:normal;color:var(--cm)}.out em{font-style:normal;color:var(--st)}
-.filters{margin-bottom:22px}.filters .btn[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-article{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:44px;border-top:1px solid var(--line)}
-article header{display:grid;gap:10px}
-.meta{font:.8rem var(--m);color:var(--mute)}
-article ul{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important}.tags li{font:.75rem var(--m);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
-.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;counter-reset:f}
-.flow li{font:.78rem var(--m);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;counter-increment:f}
-.flow li::before{content:counter(f) " ";color:var(--accent);font-weight:600}
-.retos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.retos div{display:grid;gap:4px;align-content:start;font-size:.92rem}.retos span{color:var(--mute)}
-.code{min-width:0}.tabs{display:flex;flex-wrap:wrap;gap:4px}
-.tab{font:.78rem var(--m);padding:8px 12px;border:0;border-radius:6px 6px 0 0;background:var(--panel);color:var(--mute);cursor:pointer}
-.tab[aria-pressed=true]{background:var(--code);color:var(--ct)}
-pre{padding:16px;overflow:auto;tab-size:4;max-height:440px;border-top-left-radius:0}
-.k{color:var(--kw)}.s{color:var(--st)}.c{color:var(--cm)}.n{color:var(--nu)}
-dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px 20px;margin:0}dt{font:600 .9rem var(--m);color:var(--accent)}dd{margin:0}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}.skills h3{font-size:1.05rem;margin-bottom:6px}.skills p{color:var(--mute)}
-.contact{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px;display:grid;gap:14px;justify-items:start}
-code{font-family:var(--m)}
-footer{color:var(--mute);font-size:.85rem;padding-block:40px}
-@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0}[hidden]{display:none!important}
+/* Layout: one 12rem label column + one reading column, shared by every section.
+   Ink on cool grey paper, one blue used like a proofreader's pen. Code is the only dark object. */
+:root{
+	--bg:#ebedee;--ink:#0e1216;--mute:#566069;--soft:#848c94;--rule:#c5cacf;--accent:#1d3bd8;--on:#ebedee;
+	--code:#0d1015;--code-bar:#262b34;--code-ink:#d3d8e0;--code-dim:#8b93a1;--k:#a5b4ff;--s:#d8c48e;--n:#eba27c;--c:#667080;
+	--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+	--mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+	--col:12rem;--gap:clamp(24px,5vw,64px);
+	color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+	--bg:#0c0e11;--ink:#e8eaed;--mute:#9aa2ab;--soft:#6a727b;--rule:#262a30;--accent:#93a5ff;--on:#0c0e11;
+	--code:#14181d;--code-bar:#2a3039;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);font-stretch:100%;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on)}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+code{font-family:var(--mono)}
+
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:5}
+.skip:focus{top:12px}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px 32px;flex-wrap:wrap;padding-block:22px}
+.mark{font-weight:800;font-stretch:112%;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px 28px;font:400 .8rem/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.bar nav a{color:var(--mute);text-decoration:none;padding-block:6px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .2s,color .2s}
+.bar nav a:hover{color:var(--ink);background-size:100% 1px}
+
+/* hero */
+.hero{padding-block:clamp(40px,8vw,104px) clamp(56px,9vw,120px)}
+h1{font-weight:800;font-stretch:112%;font-size:clamp(2.6rem,9.2vw,7.6rem);line-height:.94;letter-spacing:-.045em;text-wrap:balance}
+h1 span{color:var(--soft);font-weight:500;letter-spacing:-.04em}
+.hero-grid{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--gap);margin-top:clamp(40px,7vw,88px);align-items:start}
+.intro{grid-column:2;grid-row:1;display:grid;gap:32px;min-width:0}
+.intro>p:first-child{font-size:clamp(1.15rem,2.2vw,1.55rem);line-height:1.45;max-width:36em;letter-spacing:-.01em}
+.spec{grid-column:1;grid-row:1;display:grid;gap:0;min-width:0}
+.spec div{padding-block:10px;border-top:1px solid var(--rule)}
+.spec div:first-child{border-top-color:var(--ink)}
+.spec dt{font:400 .7rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.spec dd{font-weight:500;font-size:.95rem;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+
+/* links that behave like actions */
+.go{display:inline-flex;gap:.6em;align-items:baseline;font-weight:600;font-size:.95rem;line-height:1.2;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.4em}
+.go::after{content:"↓";display:inline-block;transition:transform .2s}
+.go:hover::after{transform:translateY(3px)}
+.go.solid{background:var(--ink);color:var(--bg);text-decoration:none;padding:14px 20px}
+.go.solid:hover{background:var(--accent);color:var(--on)}
+button.go::after{content:none}
+
+/* sections share one grid */
+.sec{border-top:1px solid var(--ink);padding-block:clamp(24px,3vw,32px) clamp(64px,10vw,128px)}
+.head{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--gap);align-items:start}
+.head>:first-child{min-width:0}
+h2{font-weight:700;font-stretch:112%;font-size:1.3rem;line-height:1.2;letter-spacing:-.01em}
+#projects .head{margin-bottom:clamp(20px,3vw,32px)}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px 28px;font:400 .8rem/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.filters button{color:var(--mute);padding-block:8px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.5em;transition:color .2s,text-decoration-color .2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:var(--ink);text-decoration-color:var(--accent)}
+.filters sup{font-size:.65rem;margin-left:3px;vertical-align:top;color:var(--soft)}
+
+/* project */
+article{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--gap);padding-block:40px 64px;border-top:1px solid var(--rule)}
+.when{position:sticky;top:20px;align-self:start;display:grid;gap:6px;min-width:0}
+.yr{font:500 .85rem/1.3 var(--mono)}
+.kind{font-size:.88rem;line-height:1.4;color:var(--mute)}
+.main{min-width:0}
+h3{font-weight:700;font-stretch:112%;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.035em}
+.lede{margin-top:20px;max-width:34em;font-size:1.18rem;line-height:1.5;letter-spacing:-.005em}
+.note{margin-top:12px;font-size:.92rem;color:var(--mute)}
+.note a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.25em}
+.tags{display:flex;flex-wrap:wrap;margin-top:20px;font:400 .78rem/1.8 var(--mono);color:var(--mute)}
+.tags li:not(:last-child)::after{content:"/";margin-inline:.7em;color:var(--soft)}
+.label{font:400 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.flow,.retos,.code{margin-top:36px}
+.flow::before,.retos::before{display:block;margin-bottom:12px;font:400 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;font:500 .82rem/1.6 var(--mono)}
+.flow::before{content:"Architecture";flex-basis:100%}
+.flow li:not(:last-child)::after{content:"→";margin-inline:.75em;color:var(--accent)}
+.retos::before{content:"Problems and fixes"}
+.retos>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 32px;padding-block:14px;border-top:1px solid var(--rule)}
+.retos>div:last-child{border-bottom:1px solid var(--rule)}
+.retos dt{font-weight:600;font-size:.95rem;line-height:1.45}
+.retos dd{font-size:.95rem;line-height:1.5;color:var(--mute)}
+
+/* code: the only dark surface */
+.code{background:var(--code);color:var(--code-ink);border-radius:2px;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--code-bar)}
+.tab{font:400 .78rem/1 var(--mono);padding:14px 18px;color:var(--code-dim);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s}
+.tab:hover{color:var(--code-ink)}
+.tab[aria-pressed=true]{color:#fff;border-bottom-color:var(--k)}
+.tab:focus-visible{outline-offset:-4px;outline-color:var(--k)}
+pre{margin:0;padding:20px;overflow:auto;max-height:26rem;font:400 .8rem/1.7 var(--mono);tab-size:4;-webkit-overflow-scrolling:touch}
+pre:focus-visible{outline-offset:-4px;outline-color:var(--k)}
+.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}
+
+/* timeline */
+.years>div{display:grid;grid-template-columns:minmax(5.5rem,9rem) minmax(0,1fr);gap:8px 24px;padding-block:20px;border-top:1px solid var(--rule);align-items:baseline}
+.years>div:first-child{border-top:0;padding-top:0}
+.years dt{font-weight:700;font-stretch:112%;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.years dd{font-size:1.15rem;line-height:1.45;max-width:30em}
+
+/* stack */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
+.skills>div{padding-block:20px 28px;border-top:1px solid var(--rule)}
+.skills>div:nth-child(-n+2){border-top-color:var(--ink);padding-top:12px}
+.skills h3{font-stretch:100%;font-size:1.05rem;letter-spacing:-.005em;margin-bottom:6px}
+.skills p{color:var(--mute);max-width:26em}
+
+/* contact */
+.big{font-weight:800;font-stretch:112%;font-size:clamp(2.2rem,6.4vw,5rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.ask{margin-top:20px;font-size:1.15rem;color:var(--mute)}
+.discord{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;margin-top:40px;padding-top:16px;border-top:1px solid var(--rule)}
+.discord .lbl{font:400 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.discord code{font-size:clamp(1.4rem,3vw,2rem);font-weight:500;letter-spacing:-.02em}
+
+footer{border-top:1px solid var(--rule);padding-block:28px calc(40px + env(safe-area-inset-bottom,0px));font:400 .75rem/1.6 var(--mono);color:var(--mute)}
+
+/* tablet and phone */
+@media (max-width:900px){
+	:root{--col:8rem}
+	.retos>div{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+	.hero-grid,.head,article{grid-template-columns:minmax(0,1fr)}
+	.intro,.spec{grid-column:1;grid-row:auto}
+	.spec{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+	.spec div:nth-child(2){border-top-color:var(--ink)}
+	.head{gap:20px}
+	.when{position:static;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+	article{gap:14px;padding-block:32px 48px}
+	.skills{grid-template-columns:minmax(0,1fr)}
+	.skills>div:nth-child(2){border-top-color:var(--rule);padding-top:20px}
+	.years>div{grid-template-columns:minmax(0,1fr)}
+	pre{max-height:22rem;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+	html{scroll-behavior:auto}
+	*,*::before,*::after{transition:none!important}
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><b>Capi</b><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
-<section class="hero"><div>
-<h1>Roblox scripter. <span>Code that holds up</span> on a full server.</h1>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="top"><div class="wrap bar">
+<a class="mark" href="#top">Capi</a>
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1>Roblox scripter.<br><span>Code that holds up on a full server.</span></h1>
+<div class="hero-grid">
+<div class="intro">
 <p>I'm Capi and I've been programming in Luau for 2 years: netcode, cross-server economies, parallel AI, physics and interfaces. I like the server to be in charge and the player never to notice the wait.</p>
-<div class="row"><a class="btn p" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div>
+<p class="actions"><a class="go solid" href="#projects">View projects</a><a class="go" href="#contact">Get in touch</a></p>
 </div>
-<div class="out"><small>Output</small><i>&gt;</i> require(Capi).profile()<br>experience: <em>"2 years (since 2024)"</em><br>language: <em>"Luau, strictly typed"</em><br>specialty: <em>"server systems"</em><br>tools: <em>"Studio, Rojo, Git"</em><br>commissions: <em>"open"</em></div>
-</section>
-<section id="projects"><h2>Projects</h2><div class="row filters"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="combat" aria-pressed="false">Combat</button><button class="btn" data-f="systems" aria-pressed="false">Systems</button><button class="btn" data-f="ai" aria-pressed="false">AI</button><button class="btn" data-f="physics" aria-pressed="false">Physics</button><button class="btn" data-f="interface" aria-pressed="false">Interface</button></div><article data-cat="combat"><header><span class="meta">Competitive combat netcode · 2025–2026</span><h3>Runic Edge</h3><p>PvP combat framework with an authoritative server, client prediction and lag compensation. The server rewinds hitboxes to the exact moment the attacker saw.</p><ul class="tags"><li>Lag compensation</li><li>buffer</li><li>UnreliableRemoteEvent</li><li>FSM</li></ul></header>
-<ol class="flow" aria-label="Architecture"><li>Client input</li><li>Local prediction</li><li>Binary buffer</li><li>Server rewind</li><li>Validation</li><li>Reconciliation</li></ol><div class="retos"><div><b>At 150 ms ping, fair hits were missing.</b><span>A 60 Hz ring buffer of positions, interpolated to the attacker's timestamp.</span></div><div><b>An exploiter could fake the time to rewind in their favor.</b><span>The window is capped using server-measured ping, and future timestamps are rejected.</span></div><div><b>Traffic grew with every player.</b><span>Buffer packets over UnreliableRemoteEvent, acknowledged by sequence number.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="0-0">History.luau</button><button class="tab" aria-pressed="false" data-t="0-1">Validator.luau</button><button class="tab" aria-pressed="false" data-t="0-2">Prediction.luau</button></div><pre id="c0-0" tabindex="0"><code><span class="c">--!strict</span>
+<dl class="spec">
+<div><dt>Experience</dt><dd>2 years (since 2024)</dd></div>
+<div><dt>Language</dt><dd>Luau, strictly typed</dd></div>
+<div><dt>Specialty</dt><dd>Server systems</dd></div>
+<div><dt>Tools</dt><dd>Studio, Rojo, Git</dd></div>
+<div><dt>Commissions</dt><dd>Open</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section id="projects" class="sec"><div class="wrap">
+<div class="head"><h2>Projects</h2><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All<sup></sup></button><button type="button" data-f="combat" aria-pressed="false">Combat<sup></sup></button><button type="button" data-f="systems" aria-pressed="false">Systems<sup></sup></button><button type="button" data-f="ai" aria-pressed="false">AI<sup></sup></button><button type="button" data-f="physics" aria-pressed="false">Physics<sup></sup></button><button type="button" data-f="interface" aria-pressed="false">Interface<sup></sup></button></div></div>
+<div class="list">
+<article id="runic-edge" data-cat="combat">
+<div class="when"><span class="yr">2025–2026</span><span class="kind">Competitive combat netcode</span></div>
+<div class="main">
+<h3>Runic Edge</h3>
+<p class="lede">PvP combat framework with an authoritative server, client prediction and lag compensation. The server rewinds hitboxes to the exact moment the attacker saw.</p>
+<ul class="tags" aria-label="Technologies"><li>Lag compensation</li><li>buffer</li><li>UnreliableRemoteEvent</li><li>FSM</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Client input</li><li>Local prediction</li><li>Binary buffer</li><li>Server rewind</li><li>Validation</li><li>Reconciliation</li></ol>
+<dl class="retos"><div><dt>At 150 ms ping, fair hits were missing.</dt><dd>A 60 Hz ring buffer of positions, interpolated to the attacker's timestamp.</dd></div><div><dt>An exploiter could fake the time to rewind in their favor.</dt><dd>The window is capped using server-measured ping, and future timestamps are rejected.</dd></div><div><dt>Traffic grew with every player.</dt><dd>Buffer packets over UnreliableRemoteEvent, acknowledged by sequence number.</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c0-0" data-t="0-0">History.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c0-1" data-t="0-1">Validator.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c0-2" data-t="0-2">Prediction.luau</button></div><pre id="c0-0" tabindex="0" aria-label="Source: History.luau"><code><span class="c">--!strict</span>
 <span class="k">local</span> SAMPLES = <span class="n">64</span>
 
 type Sample = { t: number, cf: CFrame }
@@ -115,7 +246,7 @@ type Track = { data: { Sample }, head: number }
 	tracks[character] = <span class="k">nil</span>
 <span class="k">end</span>
 
-<span class="k">return</span> History</code></pre><pre id="c0-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> History</code></pre><pre id="c0-1" tabindex="0" aria-label="Source: Validator.luau" hidden><code><span class="c">--!strict</span>
 <span class="k">local</span> History = require(script.Parent.History)
 
 <span class="k">local</span> MAX_REWIND = <span class="n">0.35</span>
@@ -160,7 +291,7 @@ type Track = { data: { Sample }, head: number }
 	<span class="k">return</span> <span class="k">true</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Validator</code></pre><pre id="c0-2" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> Validator</code></pre><pre id="c0-2" tabindex="0" aria-label="Source: Prediction.luau" hidden><code><span class="c">--!strict</span>
 export type Input = { seq: number, action: number, dt: number }
 export type State = { combo: number, stamina: number, cooldown: number }
 
@@ -198,8 +329,18 @@ export type State = { combo: number, stamina: number, cooldown: number }
 	<span class="k">return</span> state
 <span class="k">end</span>
 
-<span class="k">return</span> Prediction</code></pre></div></article><article data-cat="systems"><header><span class="meta">Cross-server economy · 2024–2026</span><h3>Star Market</h3><p>Inventory and trading backend for a multi-server simulator. Each profile has a single owner at a time, and trades complete exactly once, even if the server crashes halfway.</p><ul class="tags"><li>DataStoreService</li><li>MemoryStoreService</li><li>MessagingService</li><li>Idempotency</li></ul></header>
-<ol class="flow" aria-label="Architecture"><li>Session lock</li><li>In-memory profile</li><li>Operation journal</li><li>Idempotent UpdateAsync</li><li>MessagingService</li></ol><div class="retos"><div><b>Quickly joining another server duplicated items.</b><span>Session locking with expiry and a periodic heartbeat.</span></div><div><b>A crash left trades half done.</b><span>The operation is logged before it is applied, and any server can finish it.</span></div><div><b>Retries charged twice.</b><span>Each operation has an ID that the profile remembers.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="1-0">Session.luau</button><button class="tab" aria-pressed="false" data-t="1-1">Trade.luau</button></div><pre id="c1-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">return</span> Prediction</code></pre></div>
+</div>
+</article>
+<article id="star-market" data-cat="systems">
+<div class="when"><span class="yr">2024–2026</span><span class="kind">Cross-server economy</span></div>
+<div class="main">
+<h3>Star Market</h3>
+<p class="lede">Inventory and trading backend for a multi-server simulator. Each profile has a single owner at a time, and trades complete exactly once, even if the server crashes halfway.</p>
+<ul class="tags" aria-label="Technologies"><li>DataStoreService</li><li>MemoryStoreService</li><li>MessagingService</li><li>Idempotency</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Session lock</li><li>In-memory profile</li><li>Operation journal</li><li>Idempotent UpdateAsync</li><li>MessagingService</li></ol>
+<dl class="retos"><div><dt>Quickly joining another server duplicated items.</dt><dd>Session locking with expiry and a periodic heartbeat.</dd></div><div><dt>A crash left trades half done.</dt><dd>The operation is logged before it is applied, and any server can finish it.</dd></div><div><dt>Retries charged twice.</dt><dd>Each operation has an ID that the profile remembers.</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c1-0" data-t="1-0">Session.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c1-1" data-t="1-1">Trade.luau</button></div><pre id="c1-0" tabindex="0" aria-label="Source: Session.luau"><code><span class="c">--!strict</span>
 <span class="k">local</span> DataStoreService = game:GetService(<span class="s">"DataStoreService"</span>)
 <span class="k">local</span> profiles = DataStoreService:GetDataStore(<span class="s">"Profiles_v3"</span>)
 
@@ -248,7 +389,7 @@ export type State = { combo: number, stamina: number, cooldown: number }
 	<span class="k">return</span> ok <span class="k">and</span> result ~= <span class="k">nil</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Session</code></pre><pre id="c1-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> Session</code></pre><pre id="c1-1" tabindex="0" aria-label="Source: Trade.luau" hidden><code><span class="c">--!strict</span>
 <span class="k">local</span> HttpService = game:GetService(<span class="s">"HttpService"</span>)
 <span class="k">local</span> MemoryStoreService = game:GetService(<span class="s">"MemoryStoreService"</span>)
 <span class="k">local</span> journal = MemoryStoreService:GetHashMap(<span class="s">"Trades"</span>)
@@ -300,8 +441,18 @@ export type State = { combo: number, stamina: number, cooldown: number }
 <span class="k">end</span>
 
 Trade.apply = apply
-<span class="k">return</span> Trade</code></pre></div></article><article data-cat="ai"><header><span class="meta">Massive parallel AI · 2025</span><h3>Swarm</h3><p>Hordes of hundreds of enemies without a Pathfinding call for each one. A shared flow field guides them all, and the work is split across Actors with Parallel Luau.</p><ul class="tags"><li>Parallel Luau</li><li>Actor</li><li>SharedTable</li><li>Flow field</li></ul></header>
-<ol class="flow" aria-label="Architecture"><li>Cost grid</li><li>Dijkstra from targets</li><li>SharedTable</li><li>Parallel Actors</li><li>Synchronized writes</li></ol><div class="retos"><div><b>Hundreds of individual paths crushed the server.</b><span>One flow field per target that everyone reads.</span></div><div><b>Enemies piled up in corridors.</b><span>Neighbor separation using a spatial hash.</span></div><div><b>Parallel scripts can't move parts.</b><span>Compute in parallel, apply after task.synchronize().</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="2-0">FlowField.luau</button><button class="tab" aria-pressed="false" data-t="2-1">Brain.server.luau</button></div><pre id="c2-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">return</span> Trade</code></pre></div>
+</div>
+</article>
+<article id="swarm" data-cat="ai">
+<div class="when"><span class="yr">2025</span><span class="kind">Massive parallel AI</span></div>
+<div class="main">
+<h3>Swarm</h3>
+<p class="lede">Hordes of hundreds of enemies without a Pathfinding call for each one. A shared flow field guides them all, and the work is split across Actors with Parallel Luau.</p>
+<ul class="tags" aria-label="Technologies"><li>Parallel Luau</li><li>Actor</li><li>SharedTable</li><li>Flow field</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Cost grid</li><li>Dijkstra from targets</li><li>SharedTable</li><li>Parallel Actors</li><li>Synchronized writes</li></ol>
+<dl class="retos"><div><dt>Hundreds of individual paths crushed the server.</dt><dd>One flow field per target that everyone reads.</dd></div><div><dt>Enemies piled up in corridors.</dt><dd>Neighbor separation using a spatial hash.</dd></div><div><dt>Parallel scripts can't move parts.</dt><dd>Compute in parallel, apply after task.synchronize().</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c2-0" data-t="2-0">FlowField.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c2-1" data-t="2-1">Brain.server.luau</button></div><pre id="c2-0" tabindex="0" aria-label="Source: FlowField.luau"><code><span class="c">--!strict</span>
 <span class="k">local</span> NEIGHBORS = {
 	Vector2.new(<span class="n">1</span>, <span class="n">0</span>), Vector2.new(-<span class="n">1</span>, <span class="n">0</span>),
 	Vector2.new(<span class="n">0</span>, <span class="n">1</span>), Vector2.new(<span class="n">0</span>, -<span class="n">1</span>),
@@ -361,7 +512,7 @@ Trade.apply = apply
 	<span class="k">return</span> direction
 <span class="k">end</span>
 
-<span class="k">return</span> FlowField</code></pre><pre id="c2-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> FlowField</code></pre><pre id="c2-1" tabindex="0" aria-label="Source: Brain.server.luau" hidden><code><span class="c">--!strict</span>
 <span class="c">-- Lives inside an Actor: each Actor handles its own group</span>
 <span class="k">local</span> RunService = game:GetService(<span class="s">"RunService"</span>)
 <span class="k">local</span> SharedTableRegistry = game:GetService(<span class="s">"SharedTableRegistry"</span>)
@@ -394,8 +545,18 @@ RunService.Heartbeat:ConnectParallel(<span class="k">function</span>(dt)
 	<span class="k">for</span> i, part <span class="k">in</span> group <span class="k">do</span>
 		<span class="k">if</span> targets[i] <span class="k">then</span> part.CFrame = targets[i] <span class="k">end</span>
 	<span class="k">end</span>
-<span class="k">end</span>)</code></pre></div></article><article data-cat="physics"><header><span class="meta">Vehicle simulation · 2024–2025</span><h3>Neon Drift</h3><p>Custom driving physics: Pacejka-style tire curves, weight transfer, an engine torque curve and a gearbox.</p><ul class="tags"><li>Pacejka</li><li>Substep integration</li><li>VectorForce</li><li>buffer</li></ul></header>
-<ol class="flow" aria-label="Architecture"><li>Raycast per wheel</li><li>Suspension</li><li>Slip</li><li>Tire model</li><li>Drivetrain</li><li>Forces</li></ol><div class="retos"><div><b>At high speed the car shook and flew off.</b><span>Fixed 240 Hz substeps, independent of FPS.</span></div><div><b>Drifting felt like skating on ice.</b><span>A curve with peak and falloff, plus a combined friction circle.</span></div><div><b>Race ghosts took up too much space.</b><span>Buffer recording with compressed positions and rotation.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="3-0">Tire.luau</button><button class="tab" aria-pressed="false" data-t="3-1">Drivetrain.luau</button></div><pre id="c3-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">end</span>)</code></pre></div>
+</div>
+</article>
+<article id="neon-drift" data-cat="physics">
+<div class="when"><span class="yr">2024–2025</span><span class="kind">Vehicle simulation</span></div>
+<div class="main">
+<h3>Neon Drift</h3>
+<p class="lede">Custom driving physics: Pacejka-style tire curves, weight transfer, an engine torque curve and a gearbox.</p>
+<ul class="tags" aria-label="Technologies"><li>Pacejka</li><li>Substep integration</li><li>VectorForce</li><li>buffer</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Raycast per wheel</li><li>Suspension</li><li>Slip</li><li>Tire model</li><li>Drivetrain</li><li>Forces</li></ol>
+<dl class="retos"><div><dt>At high speed the car shook and flew off.</dt><dd>Fixed 240 Hz substeps, independent of FPS.</dd></div><div><dt>Drifting felt like skating on ice.</dt><dd>A curve with peak and falloff, plus a combined friction circle.</dd></div><div><dt>Race ghosts took up too much space.</dt><dd>Buffer recording with compressed positions and rotation.</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c3-0" data-t="3-0">Tire.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c3-1" data-t="3-1">Drivetrain.luau</button></div><pre id="c3-0" tabindex="0" aria-label="Source: Tire.luau"><code><span class="c">--!strict</span>
 <span class="k">local</span> Tire = {}
 
 <span class="k">local</span> <span class="k">function</span> magic(x: number, B: number, C: number, E: number): number
@@ -425,7 +586,7 @@ RunService.Heartbeat:ConnectParallel(<span class="k">function</span>(dt)
 	<span class="k">return</span> fx * maxForce, fy * maxForce
 <span class="k">end</span>
 
-<span class="k">return</span> Tire</code></pre><pre id="c3-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> Tire</code></pre><pre id="c3-1" tabindex="0" aria-label="Source: Drivetrain.luau" hidden><code><span class="c">--!strict</span>
 <span class="k">local</span> RATIOS = { <span class="n">3.4</span>, <span class="n">2.2</span>, <span class="n">1.6</span>, <span class="n">1.2</span>, <span class="n">0.95</span> }
 <span class="k">local</span> FINAL, IDLE, REDLINE = <span class="n">3.7</span>, <span class="n">900</span>, <span class="n">7500</span>
 
@@ -456,8 +617,18 @@ RunService.Heartbeat:ConnectParallel(<span class="k">function</span>(dt)
 	<span class="k">return</span> torque(Drivetrain.rpm) * gas * ratio
 <span class="k">end</span>
 
-<span class="k">return</span> Drivetrain</code></pre></div></article><article data-cat="systems"><header><span class="meta">Procedural voxel terrain · 2026</span><h3>Fractal World</h3><p>An infinite, editable chunked world with deterministic seeded generation, optimized meshes and saving of only what the player changes.</p><ul class="tags"><li>EditableMesh</li><li>Greedy meshing</li><li>math.noise</li><li>buffer</li></ul></header>
-<ol class="flow" aria-label="Architecture"><li>Seed</li><li>Fractal noise</li><li>Chunk buffer</li><li>Greedy meshing</li><li>EditableMesh</li><li>Distance streaming</li></ol><div class="retos"><div><b>One part per block was not viable.</b><span>Greedy meshing that merges identical adjacent faces.</span></div><div><b>Loading chunks caused stutters.</b><span>A priority queue with a millisecond budget per frame.</span></div><div><b>The whole world didn't fit in DataStore.</b><span>Only the differences from the seed are saved.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="4-0">Generator.luau</button><button class="tab" aria-pressed="false" data-t="4-1">Greedy.luau</button></div><pre id="c4-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">return</span> Drivetrain</code></pre></div>
+</div>
+</article>
+<article id="fractal-world" data-cat="systems">
+<div class="when"><span class="yr">2026</span><span class="kind">Procedural voxel terrain</span></div>
+<div class="main">
+<h3>Fractal World</h3>
+<p class="lede">An infinite, editable chunked world with deterministic seeded generation, optimized meshes and saving of only what the player changes.</p>
+<ul class="tags" aria-label="Technologies"><li>EditableMesh</li><li>Greedy meshing</li><li>math.noise</li><li>buffer</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Seed</li><li>Fractal noise</li><li>Chunk buffer</li><li>Greedy meshing</li><li>EditableMesh</li><li>Distance streaming</li></ol>
+<dl class="retos"><div><dt>One part per block was not viable.</dt><dd>Greedy meshing that merges identical adjacent faces.</dd></div><div><dt>Loading chunks caused stutters.</dt><dd>A priority queue with a millisecond budget per frame.</dd></div><div><dt>The whole world didn't fit in DataStore.</dt><dd>Only the differences from the seed are saved.</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c4-0" data-t="4-0">Generator.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c4-1" data-t="4-1">Greedy.luau</button></div><pre id="c4-0" tabindex="0" aria-label="Source: Generator.luau"><code><span class="c">--!strict</span>
 <span class="k">local</span> SIZE, HEIGHT = <span class="n">16</span>, <span class="n">64</span>
 <span class="k">local</span> Generator = {}
 
@@ -494,7 +665,7 @@ RunService.Heartbeat:ConnectParallel(<span class="k">function</span>(dt)
 <span class="k">end</span>
 
 Generator.index = index
-<span class="k">return</span> Generator</code></pre><pre id="c4-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> Generator</code></pre><pre id="c4-1" tabindex="0" aria-label="Source: Greedy.luau" hidden><code><span class="c">--!strict</span>
 export type Quad = { x: number, y: number, w: number, h: number, kind: number }
 
 <span class="c">-- Merge a 2D layer of faces into as few rectangles as possible</span>
@@ -538,8 +709,18 @@ export type Quad = { x: number, y: number, w: number, h: number, kind: number }
 		<span class="k">end</span>
 	<span class="k">end</span>
 	<span class="k">return</span> quads
-<span class="k">end</span></code></pre></div></article><article data-cat="interface"><header><span class="meta">Reactive UI framework · 2024–2026</span><h3>Prism UI</h3><p>A custom library for self-updating interfaces. Signals with automatic dependencies, keyed lists and components that clean everything up when destroyed.</p><ul class="tags"><li>Reactivity</li><li>Typed Luau</li><li>Metatables</li><li>Memory management</li></ul></header>
-<ol class="flow" aria-label="Architecture"><li>Signal</li><li>Dependency graph</li><li>Per-frame batching</li><li>Keyed reconciler</li><li>Instances</li></ol><div class="retos"><div><b>Every change redrew the whole inventory.</b><span>Only what read the changed signal is recomputed.</span></div><div><b>Connections stayed alive after closing menus.</b><span>Each scope stores its cleanups and runs them when destroyed.</span></div><div><b>Reordering the list recreated hundreds of icons.</b><span>Keyed reconciliation that reuses instances.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="5-0">Signals.luau</button><button class="tab" aria-pressed="false" data-t="5-1">List.luau</button></div><pre id="c5-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">end</span></code></pre></div>
+</div>
+</article>
+<article id="prism-ui" data-cat="interface">
+<div class="when"><span class="yr">2024–2026</span><span class="kind">Reactive UI framework</span></div>
+<div class="main">
+<h3>Prism UI</h3>
+<p class="lede">A custom library for self-updating interfaces. Signals with automatic dependencies, keyed lists and components that clean everything up when destroyed.</p>
+<ul class="tags" aria-label="Technologies"><li>Reactivity</li><li>Typed Luau</li><li>Metatables</li><li>Memory management</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Signal</li><li>Dependency graph</li><li>Per-frame batching</li><li>Keyed reconciler</li><li>Instances</li></ol>
+<dl class="retos"><div><dt>Every change redrew the whole inventory.</dt><dd>Only what read the changed signal is recomputed.</dd></div><div><dt>Connections stayed alive after closing menus.</dt><dd>Each scope stores its cleanups and runs them when destroyed.</dd></div><div><dt>Reordering the list recreated hundreds of icons.</dt><dd>Keyed reconciliation that reuses instances.</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c5-0" data-t="5-0">Signals.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c5-1" data-t="5-1">List.luau</button></div><pre id="c5-0" tabindex="0" aria-label="Source: Signals.luau"><code><span class="c">--!strict</span>
 <span class="k">local</span> Signals = {}
 <span class="k">local</span> observer: any = <span class="k">nil</span>
 
@@ -589,7 +770,7 @@ export type Quad = { x: number, y: number, w: number, h: number, kind: number }
 	<span class="k">return</span> <span class="k">function</span>() release(effect) <span class="k">end</span>
 <span class="k">end</span>
 
-<span class="k">return</span> Signals</code></pre><pre id="c5-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">return</span> Signals</code></pre><pre id="c5-1" tabindex="0" aria-label="Source: List.luau" hidden><code><span class="c">--!strict</span>
 <span class="k">local</span> Signals = require(script.Parent.Signals)
 
 type Card = { gui: GuiObject, cleanup: () -&gt; () }
@@ -633,8 +814,18 @@ type Card = { gui: GuiObject, cleanup: () -&gt; () }
 		<span class="k">end</span>
 		table.clear(cards)
 	<span class="k">end</span>
-<span class="k">end</span></code></pre></div></article><article data-cat="systems"><header><span class="meta">Data storage and search · 2026</span><h3>Data Search</h3><p>An in-memory record store in pure Luau: schema validation, full-text search that tolerates typos and accents, range filters, sorting, pagination and aggregations.</p><ul class="tags"><li>Inverted index</li><li>Binary search</li><li>Damerau-Levenshtein</li><li>LRU cache</li></ul><p><a href="https://github.com/ca5pi/Capi-Portfolio/blob/main/SistemaBusqueda.luau">Full source on GitHub</a> (written with Spanish identifiers)</p></header>
-<ol class="flow" aria-label="Architecture"><li>Schema validation</li><li>Indexing</li><li>Query cache</li><li>Candidate selection</li><li>Ranking</li><li>Pagination</li></ol><div class="retos"><div><b>Typos returned no results.</b><span>Fuzzy matching with an edit distance that scales with word length.</span></div><div><b>Range filters scanned every record.</b><span>Sorted indexes queried with binary search.</span></div><div><b>Cached results could go stale.</b><span>Every insert, update or delete clears the cache.</span></div></div><div class="code"><div class="tabs"><button class="tab" aria-pressed="true" data-t="6-0">SortedIndex.luau</button><button class="tab" aria-pressed="false" data-t="6-1">LRUCache.luau</button></div><pre id="c6-0" tabindex="0"><code><span class="c">--!strict</span>
+<span class="k">end</span></code></pre></div>
+</div>
+</article>
+<article id="data-search" data-cat="systems">
+<div class="when"><span class="yr">2026</span><span class="kind">Data storage and search</span></div>
+<div class="main">
+<h3>Data Search</h3>
+<p class="lede">An in-memory record store in pure Luau: schema validation, full-text search that tolerates typos and accents, range filters, sorting, pagination and aggregations.</p><p class="note"><a href="https://github.com/ca5pi/Capi-Portfolio/blob/main/SistemaBusqueda.luau">Full source on GitHub</a> (written with Spanish identifiers)</p>
+<ul class="tags" aria-label="Technologies"><li>Inverted index</li><li>Binary search</li><li>Damerau-Levenshtein</li><li>LRU cache</li></ul>
+<ol class="flow" aria-label="Architecture"><li>Schema validation</li><li>Indexing</li><li>Query cache</li><li>Candidate selection</li><li>Ranking</li><li>Pagination</li></ol>
+<dl class="retos"><div><dt>Typos returned no results.</dt><dd>Fuzzy matching with an edit distance that scales with word length.</dd></div><div><dt>Range filters scanned every record.</dt><dd>Sorted indexes queried with binary search.</dd></div><div><dt>Cached results could go stale.</dt><dd>Every insert, update or delete clears the cache.</dd></div></dl>
+<div class="code"><div class="tabs"><button class="tab" type="button" aria-pressed="true" aria-controls="c6-0" data-t="6-0">SortedIndex.luau</button><button class="tab" type="button" aria-pressed="false" aria-controls="c6-1" data-t="6-1">LRUCache.luau</button></div><pre id="c6-0" tabindex="0" aria-label="Source: SortedIndex.luau"><code><span class="c">--!strict</span>
 <span class="c">-- First position whose value is &gt;= (or &gt; if strict) the given one</span>
 <span class="k">function</span> SortedIndex.bound(self: SortedIndex, value: any, strict: boolean): number
 	<span class="k">local</span> low, high = <span class="n">1</span>, #self.entries + <span class="n">1</span>
@@ -653,7 +844,7 @@ type Card = { gui: GuiObject, cleanup: () -&gt; () }
 <span class="k">function</span> SortedIndex.add(self: SortedIndex, value: any, id: number)
 	<span class="k">local</span> position = self:bound(value, <span class="k">true</span>)
 	table.insert(self.entries, position, { value = value, id = id })
-<span class="k">end</span></code></pre><pre id="c6-1" tabindex="0" hidden><code><span class="c">--!strict</span>
+<span class="k">end</span></code></pre><pre id="c6-1" tabindex="0" aria-label="Source: LRUCache.luau" hidden><code><span class="c">--!strict</span>
 <span class="k">function</span> LRUCache.get(self: LRUCache, key: string): any
 	<span class="k">local</span> value = self.data[key]
 	<span class="k">if</span> value == <span class="k">nil</span> <span class="k">then</span>
@@ -679,23 +870,47 @@ type Card = { gui: GuiObject, cleanup: () -&gt; () }
 		table.insert(self.order, key)
 	<span class="k">end</span>
 	self.data[key] = value
-<span class="k">end</span></code></pre></div></article></section>
-<section id="timeline"><h2>Timeline</h2><dl>
-<dt>2024</dt><dd>First Luau scripts, vehicle physics and data saving.</dd>
-<dt>2025</dt><dd>Parallel AI and a move to modular architecture.</dd>
-<dt>2026</dt><dd>Server-validated combat, procedural terrain and data search.</dd></dl></section>
-<section id="stack"><h2>Stack</h2><div class="skills">
+<span class="k">end</span></code></pre></div>
+</div>
+</article>
+</div>
+</div></section>
+
+<section id="timeline" class="sec"><div class="wrap">
+<div class="head"><h2>Timeline</h2>
+<dl class="years">
+<div><dt>2024</dt><dd>First Luau scripts, vehicle physics and data saving.</dd></div>
+<div><dt>2025</dt><dd>Parallel AI and a move to modular architecture.</dd></div>
+<div><dt>2026</dt><dd>Server-validated combat, procedural terrain and data search.</dd></div>
+</dl></div>
+</div></section>
+
+<section id="stack" class="sec"><div class="wrap">
+<div class="head"><h2>Stack</h2>
+<div class="skills">
 <div><h3>Server</h3><p>DataStore, MemoryStore, MessagingService, remote validation.</p></div>
 <div><h3>Gameplay</h3><p>Combat, pathfinding, raycasting, physics and quests.</p></div>
 <div><h3>Client</h3><p>Responsive UI, TweenService, mobile and gamepad support.</p></div>
-<div><h3>Workflow</h3><p>Rojo, Git, ModuleScripts and typed, commented code.</p></div></div></section>
-<section id="contact"><div class="contact"><h2 style="margin:0">Shall we talk about your game?</h2><p>Tell me which system you need and by when.</p>
-<div class="row"><code id="dc">burriagas</code></div><button class="btn p" id="copy">Copy Discord username</button></div></section>
-<footer>The projects on this page are conceptual examples, except Data Search, whose full source is linked.</footer></div>
+<div><h3>Workflow</h3><p>Rojo, Git, ModuleScripts and typed, commented code.</p></div>
+</div></div>
+</div></section>
+
+<section id="contact" class="sec contact"><div class="wrap">
+<div class="head"><h2>Contact</h2>
+<div>
+<p class="big">Shall we talk about your game?</p>
+<p class="ask">Tell me which system you need and by when.</p>
+<p class="discord"><span class="lbl">Discord</span><code id="dc">burriagas</code><button type="button" class="go" id="copy">Copy username</button></p>
+</div></div>
+</div></section>
+</main>
+<footer><div class="wrap">The projects on this page are conceptual examples, except Data Search, whose full source is linked.</div></footer>
 <script>
-const bs=document.querySelectorAll('[data-f]');
-bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
-document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.f!=='all'&&a.dataset.cat!==b.dataset.f)});
+const bs=document.querySelectorAll('[data-f]'),arts=document.querySelectorAll('article');
+bs.forEach(b=>{const n=b.dataset.f==='all'?arts.length:document.querySelectorAll('article[data-cat="'+b.dataset.f+'"]').length;
+b.querySelector('sup').textContent=n;
+b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+arts.forEach(a=>a.hidden=b.dataset.f!=='all'&&a.dataset.cat!==b.dataset.f)}});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{const box=t.closest('.code');
 box.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===t));
 box.querySelectorAll('pre').forEach(p=>p.hidden=p.id!=='c'+t.dataset.t)});
